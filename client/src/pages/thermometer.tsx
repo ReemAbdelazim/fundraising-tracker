@@ -241,9 +241,8 @@ export default function ThermometerPage() {
               animation: "fadeUp 0.8s 0.95s forwards",
             }}
           >
-            Every olive tree in Palestine tells a story of <strong style={{ fontStyle: "normal", color: "#2a1a0e", fontWeight: 400 }}>roots, resilience, and return.</strong><br/>
-            Tonight, over the shared table of iftar, we extend that branch —<br/>
-            and invite you to give an orphan a tomorrow.
+            "Whoever saves one life, it is as if they have saved all of mankind."<br/><br/>
+            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Quran 5:32</span>
           </p>
 
           <div
