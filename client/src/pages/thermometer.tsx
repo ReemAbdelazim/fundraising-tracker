@@ -172,7 +172,7 @@ export default function ThermometerPage() {
           <div className="flex items-center gap-3" style={{ marginBottom: "14px", opacity: 0, animation: "fadeUp 0.7s 0.3s forwards" }}>
             <div style={{ width: "36px", height: "1.5px", background: "linear-gradient(to right, #b8832a, #9b1b1b)" }} />
             <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.26em", textTransform: "uppercase", color: "#b8832a" }}>
-              Ramadan Iftar 2025 &nbsp;·&nbsp; Waterloo, Ontario
+              Ramadan Iftar 2026 &nbsp;·&nbsp; Waterloo, Ontario
             </span>
           </div>
 
