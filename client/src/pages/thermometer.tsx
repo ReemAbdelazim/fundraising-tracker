@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { type Fundraiser } from "@shared/schema";
 import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import confetti from "canvas-confetti";
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -11,158 +13,243 @@ function formatCurrency(amount: number): string {
   }).format(amount);
 }
 
+function fireConfetti() {
+  const duration = 5000;
+  const end = Date.now() + duration;
+
+  const frame = () => {
+    confetti({
+      particleCount: 4,
+      angle: 60,
+      spread: 70,
+      origin: { x: 0, y: 0.6 },
+      colors: ["#FFD700", "#3b82f6", "#60a5fa", "#FFA500", "#ffffff"],
+    });
+    confetti({
+      particleCount: 4,
+      angle: 120,
+      spread: 70,
+      origin: { x: 1, y: 0.6 },
+      colors: ["#FFD700", "#3b82f6", "#60a5fa", "#FFA500", "#ffffff"],
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  };
+
+  frame();
+}
+
 export default function ThermometerPage() {
+  const [hasTriggeredConfetti, setHasTriggeredConfetti] = useState(false);
+  const prevPercentageRef = useRef<number>(0);
+
   const { data: fundraiser, isLoading } = useQuery<Fundraiser>({
     queryKey: ["/api/fundraiser"],
     refetchInterval: 2000,
   });
 
+  const percentage = fundraiser && fundraiser.goal > 0
+    ? Math.min((fundraiser.totalRaised / fundraiser.goal) * 100, 100)
+    : 0;
+
+  useEffect(() => {
+    if (percentage >= 100 && prevPercentageRef.current < 100 && !hasTriggeredConfetti) {
+      setHasTriggeredConfetti(true);
+      fireConfetti();
+    }
+    if (percentage < 100) {
+      setHasTriggeredConfetti(false);
+    }
+    prevPercentageRef.current = percentage;
+  }, [percentage, hasTriggeredConfetti]);
+
   if (isLoading || !fundraiser) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950" data-testid="loading-state">
-        <div className="animate-pulse text-muted-foreground text-lg">Loading thermometer...</div>
+      <div className="h-screen w-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-900" data-testid="loading-state">
+        <div className="animate-pulse text-muted-foreground text-xl">Loading thermometer...</div>
       </div>
     );
   }
 
-  const percentage = fundraiser.goal > 0
-    ? Math.min((fundraiser.totalRaised / fundraiser.goal) * 100, 100)
-    : 0;
-
   const tickMarks = [0, 25, 50, 75, 100];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-950 p-6">
-      <div className="flex flex-col items-center gap-8 max-w-lg w-full">
-        <h1
-          className="text-3xl font-bold text-foreground tracking-tight text-center"
-          data-testid="text-title"
-        >
-          Fundraising Progress
-        </h1>
+    <div className="h-screen w-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-blue-950/20 dark:to-slate-900 p-8 lg:p-12">
+      <div className="flex items-center justify-center gap-12 lg:gap-20 w-full max-w-5xl h-full max-h-[700px]">
 
-        <div className="flex items-end gap-10 w-full justify-center">
-          <div className="flex flex-col items-center gap-3">
-            <div
-              className="relative flex flex-col items-center"
-              style={{ height: "420px", width: "120px" }}
-            >
-              <div
-                className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap"
-                style={{
-                  background: "linear-gradient(135deg, #D4A017, #F5D060, #D4A017)",
-                  color: "#4A3600",
-                  boxShadow: "0 4px 16px rgba(212, 160, 23, 0.4)",
-                }}
-                data-testid="text-goal"
-              >
-                {formatCurrency(fundraiser.goal)}
-              </div>
-
-              <div
-                className="relative w-20 flex-1 mt-8 rounded-t-full"
-                style={{
-                  background: "linear-gradient(to right, #e2e8f0, #f1f5f9, #e2e8f0)",
-                  border: "3px solid #cbd5e1",
-                  borderBottom: "none",
-                }}
-              >
-                <div className="absolute left-0 right-0 bottom-0 w-full" style={{ height: `${percentage}%` }}>
-                  <motion.div
-                    className="absolute inset-0 rounded-t-full"
-                    style={{
-                      background: "linear-gradient(to right, #1e6dd4, #3b82f6, #60a5fa, #3b82f6, #1e6dd4)",
-                      boxShadow: "inset 0 2px 10px rgba(255,255,255,0.3)",
-                    }}
-                    initial={{ height: 0 }}
-                    animate={{ height: "100%" }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                  />
-                  <motion.div
-                    className="absolute inset-0 rounded-t-full opacity-40"
-                    style={{
-                      background: "linear-gradient(to right, transparent 20%, rgba(255,255,255,0.5) 50%, transparent 80%)",
-                    }}
-                    initial={{ height: 0 }}
-                    animate={{ height: "100%" }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                  />
-                </div>
-
-                {tickMarks.map((tick) => (
-                  <div
-                    key={tick}
-                    className="absolute left-full flex items-center"
-                    style={{ bottom: `${tick}%`, transform: "translateY(50%)" }}
-                  >
-                    <div className="w-3 h-0.5 bg-slate-400 dark:bg-slate-500" />
-                    <span className="ml-1.5 text-xs text-muted-foreground font-medium whitespace-nowrap">
-                      {tick}%
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div
-                className="relative w-28 h-28 rounded-full flex items-center justify-center -mt-1"
-                style={{
-                  background: percentage > 0
-                    ? "linear-gradient(135deg, #1e6dd4, #3b82f6, #60a5fa)"
-                    : "linear-gradient(to right, #e2e8f0, #f1f5f9, #e2e8f0)",
-                  border: "3px solid #cbd5e1",
-                  boxShadow: percentage > 0
-                    ? "0 4px 20px rgba(59, 130, 246, 0.4), inset 0 2px 10px rgba(255,255,255,0.2)"
-                    : "none",
-                }}
-              >
-                <span
-                  className="text-sm font-bold"
-                  style={{
-                    color: percentage > 0 ? "white" : "#94a3b8",
-                  }}
-                  data-testid="text-raised"
-                >
-                  {formatCurrency(fundraiser.totalRaised)}
-                </span>
-              </div>
-            </div>
+        <div className="flex flex-col items-center h-full max-h-[650px] relative" style={{ width: "160px" }}>
+          <div
+            className="px-5 py-2.5 rounded-full font-bold text-base whitespace-nowrap z-10 mb-3"
+            style={{
+              background: "linear-gradient(135deg, #C6930A, #F5D060, #D4A017, #F5D060, #C6930A)",
+              color: "#3A2800",
+              boxShadow: "0 6px 24px rgba(212, 160, 23, 0.5), inset 0 1px 2px rgba(255,255,255,0.5)",
+              border: "2px solid rgba(180, 130, 0, 0.3)",
+            }}
+            data-testid="text-goal"
+          >
+            GOAL: {formatCurrency(fundraiser.goal)}
           </div>
 
-          <div className="flex flex-col items-center justify-center pb-14">
-            <motion.div
-              className="text-center"
-              key={percentage.toFixed(1)}
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
+          <div className="flex-1 flex flex-col items-center w-full relative">
+            <div
+              className="relative flex-1 rounded-t-full"
+              style={{
+                width: "100px",
+                background: "linear-gradient(to right, #d1d5db, #e5e7eb, #f3f4f6, #e5e7eb, #d1d5db)",
+                border: "4px solid #b0b8c4",
+                borderBottom: "none",
+                boxShadow: "inset 4px 0 8px rgba(0,0,0,0.06), inset -4px 0 8px rgba(0,0,0,0.06)",
+              }}
             >
-              <span
-                className="font-black leading-none block"
-                style={{
-                  fontSize: "clamp(3rem, 8vw, 5rem)",
-                  background: "linear-gradient(180deg, #3b82f6, #1e6dd4)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  filter: "drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3))",
-                }}
-                data-testid="text-percentage"
+              <div
+                className="absolute left-0 right-0 bottom-0 w-full"
+                style={{ height: `${percentage}%` }}
               >
-                {percentage.toFixed(0)}%
+                <motion.div
+                  className="absolute inset-0 rounded-t-full"
+                  style={{
+                    background: "linear-gradient(to right, #1554b0, #1e6dd4, #3b82f6, #60a5fa, #3b82f6, #1e6dd4, #1554b0)",
+                    boxShadow: "inset 0 4px 16px rgba(255,255,255,0.25), inset 0 -2px 8px rgba(0,0,0,0.1)",
+                  }}
+                  initial={{ height: 0 }}
+                  animate={{ height: "100%" }}
+                  transition={{ duration: 1.4, ease: "easeOut" }}
+                />
+                <motion.div
+                  className="absolute rounded-t-full"
+                  style={{
+                    left: "20%",
+                    top: 0,
+                    bottom: 0,
+                    width: "25%",
+                    background: "linear-gradient(to right, transparent, rgba(255,255,255,0.35), transparent)",
+                  }}
+                  initial={{ height: 0 }}
+                  animate={{ height: "100%" }}
+                  transition={{ duration: 1.4, ease: "easeOut" }}
+                />
+              </div>
+
+              {tickMarks.map((tick) => (
+                <div
+                  key={tick}
+                  className="absolute flex items-center"
+                  style={{
+                    bottom: `${tick}%`,
+                    transform: "translateY(50%)",
+                    right: "-52px",
+                  }}
+                >
+                  <div className="w-4 h-0.5 bg-slate-400 dark:bg-slate-500" />
+                  <span className="ml-2 text-sm text-muted-foreground font-medium whitespace-nowrap">
+                    {tick}%
+                  </span>
+                </div>
+              ))}
+
+              {tickMarks.map((tick) => (
+                <div
+                  key={`left-${tick}`}
+                  className="absolute flex items-center"
+                  style={{
+                    bottom: `${tick}%`,
+                    transform: "translateY(50%)",
+                    left: "-20px",
+                  }}
+                >
+                  <div className="w-4 h-0.5 bg-slate-400 dark:bg-slate-500" />
+                </div>
+              ))}
+            </div>
+
+            <div
+              className="relative flex items-center justify-center -mt-2"
+              style={{
+                width: "140px",
+                height: "140px",
+                borderRadius: "50%",
+                background: percentage > 0
+                  ? "radial-gradient(circle at 35% 35%, #60a5fa, #3b82f6, #1e6dd4, #1554b0)"
+                  : "radial-gradient(circle at 35% 35%, #f3f4f6, #e5e7eb, #d1d5db)",
+                border: "4px solid #b0b8c4",
+                boxShadow: percentage > 0
+                  ? "0 8px 32px rgba(59, 130, 246, 0.45), inset 0 4px 12px rgba(255,255,255,0.2)"
+                  : "inset 4px 0 8px rgba(0,0,0,0.06)",
+              }}
+            >
+              {percentage > 0 && (
+                <div
+                  className="absolute rounded-full"
+                  style={{
+                    top: "12%",
+                    left: "18%",
+                    width: "30%",
+                    height: "25%",
+                    background: "radial-gradient(ellipse, rgba(255,255,255,0.35), transparent)",
+                    filter: "blur(2px)",
+                  }}
+                />
+              )}
+              <span
+                className="text-base font-bold relative z-10"
+                style={{
+                  color: percentage > 0 ? "white" : "#94a3b8",
+                  textShadow: percentage > 0 ? "0 1px 4px rgba(0,0,0,0.3)" : "none",
+                }}
+                data-testid="text-raised"
+              >
+                {formatCurrency(fundraiser.totalRaised)}
               </span>
-              <span className="text-sm text-muted-foreground font-medium mt-1 block">
-                of goal reached
-              </span>
-            </motion.div>
+            </div>
           </div>
         </div>
 
-        {fundraiser.donations.length > 0 && (
-          <div className="w-full mt-4">
-            <p className="text-center text-sm text-muted-foreground" data-testid="text-donation-count">
-              {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
-            </p>
-          </div>
-        )}
+        <div className="flex flex-col items-center justify-center">
+          <motion.div
+            className="text-center"
+            key={percentage.toFixed(1)}
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <span
+              className="font-black leading-none block"
+              style={{
+                fontSize: "clamp(5rem, 14vw, 10rem)",
+                background: percentage >= 100
+                  ? "linear-gradient(180deg, #F5D060, #D4A017, #C6930A)"
+                  : "linear-gradient(180deg, #60a5fa, #3b82f6, #1e6dd4)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: percentage >= 100
+                  ? "drop-shadow(0 4px 8px rgba(212, 160, 23, 0.4))"
+                  : "drop-shadow(0 4px 8px rgba(59, 130, 246, 0.35))",
+                letterSpacing: "-0.04em",
+              }}
+              data-testid="text-percentage"
+            >
+              {percentage.toFixed(0)}%
+            </span>
+            <span
+              className="text-lg text-muted-foreground font-medium mt-3 block tracking-wide"
+              style={{ letterSpacing: "0.08em" }}
+            >
+              {percentage >= 100 ? "GOAL REACHED!" : "OF GOAL REACHED"}
+            </span>
+          </motion.div>
+
+          {fundraiser.donations.length > 0 && (
+            <div className="mt-6">
+              <p className="text-center text-sm text-muted-foreground" data-testid="text-donation-count">
+                {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
+              </p>
+            </div>
+          )}
+        </div>
+
       </div>
     </div>
   );
