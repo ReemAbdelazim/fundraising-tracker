@@ -114,17 +114,7 @@ export default function ThermometerPage() {
         }}
       />
 
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 1, opacity: 0.055 }}>
-        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%" }}>
-          <defs>
-            <pattern id="star8" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-              <polygon points="40,4 47,28 72,28 51,43 59,68 40,53 21,68 29,43 8,28 33,28" fill="none" stroke="#9b1b1b" strokeWidth="0.7"/>
-              <rect x="30" y="30" width="20" height="20" fill="none" stroke="#b8832a" strokeWidth="0.35" transform="rotate(45 40 40)"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="800" fill="url(#star8)"/>
-        </svg>
-      </div>
+      
 
       <div className="fixed top-[30px] right-0 pointer-events-none overflow-hidden" style={{ width: "520px", zIndex: 3, opacity: 0, animation: "fadeIn 1s 0.3s forwards" }}>
         <svg viewBox="0 0 520 180" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%" }}>
@@ -340,10 +330,12 @@ export default function ThermometerPage() {
         <div style={{ background: "linear-gradient(to bottom, transparent 5%, rgba(155,27,27,0.25) 25%, rgba(184,131,42,0.35) 50%, rgba(155,27,27,0.25) 75%, transparent 95%)" }} />
 
         <div
-          className="flex flex-col items-center justify-center relative overflow-hidden"
+          className="flex flex-col items-center relative overflow-hidden"
           style={{
-            padding: "36px 52px",
+            padding: "36px 52px 36px 52px",
+            paddingTop: "clamp(140px, 22vh, 210px)",
             background: "linear-gradient(165deg, rgba(255,255,255,0.55) 0%, rgba(237,224,200,0.3) 100%)",
+            justifyContent: "flex-start",
           }}
         >
           <div
@@ -359,13 +351,13 @@ export default function ThermometerPage() {
             style={{
               background: "linear-gradient(135deg, #9b1b1b 0%, #6e0f0f 100%)",
               color: "#fffdf8",
-              fontSize: "11px",
+              fontSize: "14px",
               fontWeight: 600,
               letterSpacing: "0.2em",
               textTransform: "uppercase",
-              padding: "9px 24px",
+              padding: "12px 32px",
               borderRadius: "99px",
-              marginBottom: "24px",
+              marginBottom: "28px",
               boxShadow: "0 4px 20px rgba(155,27,27,0.3)",
               position: "relative",
               zIndex: 1,
@@ -379,15 +371,15 @@ export default function ThermometerPage() {
 
           <div
             className="relative flex items-start"
-            style={{ marginBottom: "22px", opacity: 0, animation: "fadeUp 0.8s 0.6s forwards" }}
+            style={{ marginBottom: "18px", opacity: 0, animation: "fadeUp 0.8s 0.6s forwards" }}
           >
             <div className="flex flex-col items-center">
               <div
                 className="relative overflow-hidden"
                 style={{
-                  width: "52px",
-                  height: "310px",
-                  borderRadius: "26px 26px 0 0",
+                  width: "68px",
+                  height: "clamp(340px, 46vh, 480px)",
+                  borderRadius: "34px 34px 0 0",
                   background: "rgba(255,255,255,0.65)",
                   border: "1px solid rgba(155,27,27,0.18)",
                   boxShadow: "inset 0 2px 8px rgba(155,27,27,0.07)",
@@ -400,7 +392,7 @@ export default function ThermometerPage() {
                     left: 0,
                     right: 0,
                     background: "linear-gradient(to top, #6e0f0f 0%, #9b1b1b 40%, #b8832a 80%, #e8c878 100%)",
-                    borderRadius: "26px 26px 0 0",
+                    borderRadius: "34px 34px 0 0",
                     height: `${animatedHeight}%`,
                     transition: "height 1.8s cubic-bezier(0.16, 1, 0.3, 1)",
                     boxShadow: "0 0 20px rgba(155,27,27,0.4)",
@@ -408,17 +400,58 @@ export default function ThermometerPage() {
                   data-testid="thermo-fill"
                 />
 
+                {animatedHeight > 2 && (
+                  <div
+                    className="absolute pointer-events-none"
+                    style={{
+                      bottom: 0,
+                      left: "4px",
+                      right: "4px",
+                      height: `${animatedHeight}%`,
+                      transition: "height 1.8s cubic-bezier(0.16, 1, 0.3, 1)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-end",
+                    }}
+                  >
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "2px",
+                        left: 0,
+                        right: 0,
+                        height: "3px",
+                        background: "#6e0f0f",
+                        borderRadius: "2px",
+                        boxShadow: "0 0 6px rgba(110,15,15,0.5)",
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "2px",
+                        left: "-12px",
+                        right: "-12px",
+                        height: "2px",
+                        background: "#6e0f0f",
+                        borderRadius: "1px",
+                        opacity: 0.6,
+                      }}
+                    />
+                  </div>
+                )}
+
                 <div
                   className="absolute flex flex-col-reverse justify-between pointer-events-none"
-                  style={{ right: "-48px", top: 0, bottom: 0, padding: "2px 0" }}
+                  style={{ right: "-54px", top: 0, bottom: 0, padding: "2px 0" }}
                 >
                   {tickMarks.map((tick) => (
                     <div
                       key={tick}
                       className="flex items-center gap-1"
-                      style={{ fontSize: "9px", color: "rgba(42,26,14,0.38)", letterSpacing: "0.05em" }}
+                      style={{ fontSize: "10px", color: "rgba(42,26,14,0.38)", letterSpacing: "0.05em" }}
                     >
-                      <span style={{ display: "block", width: "8px", height: "1px", background: "rgba(155,27,27,0.2)" }} />
+                      <span style={{ display: "block", width: "10px", height: "1.5px", background: "rgba(155,27,27,0.3)" }} />
                       {tick}%
                     </div>
                   ))}
@@ -428,8 +461,8 @@ export default function ThermometerPage() {
               <div
                 className="flex items-center justify-center flex-col"
                 style={{
-                  width: "86px",
-                  height: "86px",
+                  width: "104px",
+                  height: "104px",
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #9b1b1b 0%, #6e0f0f 100%)",
                   border: "2px solid rgba(255,255,255,0.4)",
@@ -438,12 +471,12 @@ export default function ThermometerPage() {
                 }}
               >
                 <span
-                  style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontWeight: 700, color: "#fffdf8", lineHeight: 1 }}
+                  style={{ fontFamily: "'Playfair Display', serif", fontSize: "18px", fontWeight: 700, color: "#fffdf8", lineHeight: 1 }}
                   data-testid="text-raised"
                 >
                   {formatCurrency(fundraiser.totalRaised)}
                 </span>
-                <span style={{ fontSize: "7px", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", marginTop: "3px" }}>
+                <span style={{ fontSize: "8px", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", marginTop: "3px" }}>
                   raised
                 </span>
               </div>
@@ -454,7 +487,7 @@ export default function ThermometerPage() {
             <div
               style={{
                 fontFamily: "'Playfair Display', serif",
-                fontSize: "clamp(64px, 9vw, 100px)",
+                fontSize: "clamp(40px, 6vw, 64px)",
                 fontWeight: 900,
                 lineHeight: 1,
                 background: "linear-gradient(120deg, #6e0f0f 0%, #9b1b1b 40%, #b8832a 100%)",
@@ -481,7 +514,6 @@ export default function ThermometerPage() {
                   fontSize: "10px",
                   letterSpacing: "0.1em",
                   color: "#9b1b1b",
-                  marginBottom: "20px",
                 }}
                 data-testid="text-donation-count"
               >
@@ -489,29 +521,6 @@ export default function ThermometerPage() {
                 {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
               </div>
             )}
-          </div>
-
-          <div
-            style={{
-              background: "rgba(255,255,255,0.55)",
-              border: "1px solid rgba(155,27,27,0.15)",
-              borderRadius: "2px",
-              padding: "14px 18px",
-              textAlign: "center",
-              maxWidth: "300px",
-              position: "relative",
-              zIndex: 1,
-              boxShadow: "0 2px 12px rgba(155,27,27,0.07)",
-              opacity: 0,
-              animation: "fadeUp 0.8s 1.1s forwards",
-            }}
-          >
-            <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "12.5px", fontStyle: "italic", color: "rgba(42,26,14,0.65)", lineHeight: 1.6, marginBottom: "8px" }}>
-              "Whoever saves one life, it is as if they have saved all of mankind."
-            </p>
-            <p style={{ fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>
-              — Quran 5:32
-            </p>
           </div>
         </div>
       </div>
