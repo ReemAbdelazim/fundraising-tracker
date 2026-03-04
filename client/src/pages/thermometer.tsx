@@ -333,7 +333,7 @@ export default function ThermometerPage() {
           className="flex flex-col items-center relative overflow-hidden"
           style={{
             padding: "36px 52px 36px 52px",
-            paddingTop: "clamp(140px, 22vh, 210px)",
+            paddingTop: "clamp(80px, 14vh, 140px)",
             background: "linear-gradient(165deg, rgba(255,255,255,0.55) 0%, rgba(237,224,200,0.3) 100%)",
             justifyContent: "flex-start",
           }}
@@ -373,7 +373,7 @@ export default function ThermometerPage() {
             className="relative flex items-start"
             style={{ marginBottom: "18px", opacity: 0, animation: "fadeUp 0.8s 0.6s forwards" }}
           >
-            <div className="flex flex-col items-center">
+            <div className="relative flex flex-col items-center">
               <div
                 className="relative overflow-hidden"
                 style={{
@@ -400,62 +400,22 @@ export default function ThermometerPage() {
                   data-testid="thermo-fill"
                 />
 
-                {animatedHeight > 2 && (
-                  <div
-                    className="absolute pointer-events-none"
-                    style={{
-                      bottom: 0,
-                      left: "4px",
-                      right: "4px",
-                      height: `${animatedHeight}%`,
-                      transition: "height 1.8s cubic-bezier(0.16, 1, 0.3, 1)",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "flex-end",
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "2px",
-                        left: 0,
-                        right: 0,
-                        height: "3px",
-                        background: "#6e0f0f",
-                        borderRadius: "2px",
-                        boxShadow: "0 0 6px rgba(110,15,15,0.5)",
-                      }}
-                    />
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: "2px",
-                        left: "-12px",
-                        right: "-12px",
-                        height: "2px",
-                        background: "#6e0f0f",
-                        borderRadius: "1px",
-                        opacity: 0.6,
-                      }}
-                    />
-                  </div>
-                )}
+              </div>
 
-                <div
-                  className="absolute flex flex-col-reverse justify-between pointer-events-none"
-                  style={{ right: "-54px", top: 0, bottom: 0, padding: "2px 0" }}
-                >
-                  {tickMarks.map((tick) => (
-                    <div
-                      key={tick}
-                      className="flex items-center gap-1"
-                      style={{ fontSize: "10px", color: "rgba(42,26,14,0.38)", letterSpacing: "0.05em" }}
-                    >
-                      <span style={{ display: "block", width: "10px", height: "1.5px", background: "rgba(155,27,27,0.3)" }} />
-                      {tick}%
-                    </div>
-                  ))}
-                </div>
+              <div
+                className="absolute flex flex-col-reverse justify-between pointer-events-none"
+                style={{ left: "calc(50% + 44px)", top: 0, bottom: "104px", padding: "2px 0" }}
+              >
+                {tickMarks.map((tick) => (
+                  <div
+                    key={tick}
+                    className="flex items-center gap-1.5"
+                    style={{ fontSize: "10px", color: "rgba(42,26,14,0.45)", letterSpacing: "0.05em", fontWeight: 500 }}
+                  >
+                    <span style={{ display: "block", width: "12px", height: "1.5px", background: "rgba(155,27,27,0.35)" }} />
+                    {tick}%
+                  </div>
+                ))}
               </div>
 
               <div
