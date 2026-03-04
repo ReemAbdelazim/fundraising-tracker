@@ -241,8 +241,8 @@ export default function ThermometerPage() {
               animation: "fadeUp 0.8s 0.95s forwards",
             }}
           >
-            "Whoever saves one life, it is as if they have saved all of mankind."
-            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a", marginLeft: "12px" }}>— Quran 5:32</span>
+            "I and the sponsor of an orphan shall be in Paradise like these two"
+            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a", marginLeft: "12px" }}>— Prophet Muhammad (ﷺ)</span>
           </p>
 
           <div
