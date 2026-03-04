@@ -5,6 +5,7 @@ export interface IStorage {
   getFundraiser(): Promise<Fundraiser>;
   setGoal(goal: number): Promise<Fundraiser>;
   addDonation(amount: number): Promise<Fundraiser>;
+  resetFundraiser(): Promise<Fundraiser>;
 }
 
 export class MemStorage implements IStorage {
@@ -35,6 +36,15 @@ export class MemStorage implements IStorage {
     };
     this.fundraiser.donations.push(donation);
     this.fundraiser.totalRaised += amount;
+    return this.getFundraiser();
+  }
+
+  async resetFundraiser(): Promise<Fundraiser> {
+    this.fundraiser = {
+      goal: 10000,
+      totalRaised: 0,
+      donations: [],
+    };
     return this.getFundraiser();
   }
 }

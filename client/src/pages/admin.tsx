@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { DollarSign, Target, TrendingUp } from "lucide-react";
+import { DollarSign, Target, TrendingUp, RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 function formatCurrency(amount: number): string {
@@ -72,6 +72,33 @@ export default function AdminPage() {
       });
     },
   });
+
+  const resetMutation = useMutation({
+    mutationFn: async () => {
+      const res = await apiRequest("POST", "/api/fundraiser/reset");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/fundraiser"] });
+      toast({
+        title: "Thermometer reset",
+        description: "All donations cleared and goal reset to $10,000.",
+      });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleReset = () => {
+    if (window.confirm("Are you sure you want to reset? This will clear all donations and reset the goal to $10,000.")) {
+      resetMutation.mutate();
+    }
+  };
 
   const handleDonate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -276,6 +303,30 @@ export default function AdminPage() {
             </CardContent>
           </Card>
         )}
+
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-lg flex items-center gap-2">
+              <RotateCcw className="w-5 h-5 text-red-500 dark:text-red-400" />
+              Reset Thermometer
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-3">
+              Clear all donations and reset the goal back to $10,000. This cannot be undone.
+            </p>
+            <Button
+              variant="destructive"
+              onClick={handleReset}
+              disabled={resetMutation.isPending}
+              className="w-full"
+              data-testid="button-reset"
+            >
+              <RotateCcw className="w-4 h-4 mr-2" />
+              {resetMutation.isPending ? "Resetting..." : "Reset Everything"}
+            </Button>
+          </CardContent>
+        </Card>
 
         <p className="text-center text-xs text-muted-foreground">
           Open the <a href="/" className="underline text-blue-500" data-testid="link-thermometer">thermometer display</a> in another window to see live updates

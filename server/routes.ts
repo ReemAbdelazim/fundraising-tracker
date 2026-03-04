@@ -30,5 +30,10 @@ export async function registerRoutes(
     res.json(fundraiser);
   });
 
+  app.post("/api/fundraiser/reset", async (_req, res) => {
+    const fundraiser = await storage.resetFundraiser();
+    res.json(fundraiser);
+  });
+
   return httpServer;
 }
