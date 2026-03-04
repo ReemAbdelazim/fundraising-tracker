@@ -485,14 +485,15 @@ export default function ThermometerPage() {
       </div>
 
       <p
-        className="fixed left-0 right-0 text-center"
+        className="fixed left-0 right-0"
         style={{
           bottom: "16px",
           zIndex: 4,
           fontSize: "10px",
           letterSpacing: "0.2em",
           textTransform: "uppercase",
-          color: "rgba(42,26,14,0.38)",
+          color: "rgba(42,26,14,0.55)",
+          paddingLeft: "64px",
           opacity: 0,
           animation: "fadeUp 0.7s 1.7s forwards",
         }}
