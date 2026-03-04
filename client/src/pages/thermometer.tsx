@@ -246,12 +246,12 @@ export default function ThermometerPage() {
                 color: "rgba(42,26,14,0.65)",
               }}
             >
-              "I and the sponsor of an orphan shall be in Paradise like these two"
+              "I and the sponsor of an orphan shall be in Paradise like these two
               <img
                 src={handImage}
                 alt="Two fingers together"
-                style={{ display: "inline-block", width: "clamp(28px, 3vw, 40px)", height: "auto", verticalAlign: "middle", marginLeft: "6px" }}
-              />
+                style={{ display: "inline-block", width: "clamp(28px, 3vw, 40px)", height: "auto", verticalAlign: "middle", margin: "0 4px" }}
+              />"
               <br/>
               <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Prophet Muhammad (ﷺ)</span>
             </p>
