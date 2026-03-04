@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import confetti from "canvas-confetti";
 import { Maximize, Minimize } from "lucide-react";
 import bottomImage from "@assets/image_1772606274523.png";
-import handImage from "@assets/image_1772609649521.png";
+import handImage from "@assets/image-removebg-preview_1772609738419.png";
 
 function formatCurrency(amount: number): string {
   return "$" + amount.toLocaleString();
@@ -246,14 +246,15 @@ export default function ThermometerPage() {
                 color: "rgba(42,26,14,0.65)",
               }}
             >
-              "I and the sponsor of an orphan shall be in Paradise like these two"<br/>
+              "I and the sponsor of an orphan shall be in Paradise like these two"
+              <img
+                src={handImage}
+                alt="Two fingers together"
+                style={{ display: "inline-block", width: "clamp(28px, 3vw, 40px)", height: "auto", verticalAlign: "middle", marginLeft: "6px" }}
+              />
+              <br/>
               <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Prophet Muhammad (ﷺ)</span>
             </p>
-            <img
-              src={handImage}
-              alt="Two fingers together"
-              style={{ width: "clamp(48px, 5vw, 72px)", height: "auto", mixBlendMode: "multiply", flexShrink: 0 }}
-            />
           </div>
 
           <div
