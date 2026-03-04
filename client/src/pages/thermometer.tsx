@@ -192,8 +192,8 @@ export default function ThermometerPage() {
       <div
         className="relative h-full w-full grid"
         style={{
-          gridTemplateColumns: "1fr 1px 400px",
-          gridTemplateRows: "1fr",
+          gridTemplateColumns: "1fr 1px 420px",
+          gridTemplateRows: "1fr auto",
           zIndex: 2,
         }}
       >
@@ -285,64 +285,11 @@ export default function ThermometerPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 mb-8">
-            <a
-              href="https://uwosp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5"
-              style={{
-                background: "#c9a84c",
-                color: "#0c0c0e",
-                fontSize: "13px",
-                fontWeight: 500,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                padding: "14px 28px",
-                textDecoration: "none",
-                transition: "background 0.25s",
-              }}
-              data-testid="link-donate"
-            >
-              <svg viewBox="0 0 14 14" fill="currentColor" style={{ width: "14px", height: "14px" }}>
-                <path d="M7 1l1.8 3.6L13 5.27l-3 2.92.7 4.1L7 10.1l-3.7 2.2.7-4.1L1 5.27l4.2-.67z" />
-              </svg>
-              Donate Now
-            </a>
-            <a
-              href="https://uwosp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                fontSize: "12px",
-                color: "rgba(245,240,232,0.55)",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                textDecoration: "none",
-                borderBottom: "1px solid rgba(245,240,232,0.2)",
-                paddingBottom: "2px",
-              }}
-              data-testid="link-about"
-            >
-              About UWOSP
-            </a>
-          </div>
-
           <div className="flex gap-1.5">
             <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#111", border: "1px solid rgba(255,255,255,0.15)" }} />
             <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "white" }} />
             <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#6b7c3f" }} />
             <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#b83232" }} />
-          </div>
-
-          <div className="mt-8" style={{ maxWidth: "420px" }}>
-            <img
-              src={bottomImage}
-              alt="Action for Humanity - Gaza"
-              className="w-full rounded-md object-cover"
-              style={{ maxHeight: "180px", opacity: 0.85 }}
-              data-testid="img-bottom"
-            />
           </div>
         </div>
 
@@ -367,13 +314,13 @@ export default function ThermometerPage() {
             Goal: {formatCurrency(fundraiser.goal)}
           </div>
 
-          <div className="relative flex flex-col items-center" style={{ width: "72px", marginBottom: "28px" }}>
+          <div className="relative flex flex-col items-center" style={{ width: "110px", marginBottom: "28px" }}>
             <div
               className="relative"
               style={{
-                width: "42px",
-                height: "280px",
-                borderRadius: "21px 21px 0 0",
+                width: "60px",
+                height: "clamp(300px, 42vh, 440px)",
+                borderRadius: "30px 30px 0 0",
                 background: "rgba(255,255,255,0.07)",
                 border: "1px solid rgba(255,255,255,0.1)",
                 overflow: "hidden",
@@ -387,7 +334,7 @@ export default function ThermometerPage() {
                   left: 0,
                   right: 0,
                   background: "linear-gradient(to top, #6b7c3f 0%, #9aad5c 60%, #e8c96a 100%)",
-                  borderRadius: "21px 21px 0 0",
+                  borderRadius: "30px 30px 0 0",
                   boxShadow: "0 0 24px rgba(107,124,63,0.5)",
                 }}
                 initial={{ height: "0%" }}
@@ -399,24 +346,24 @@ export default function ThermometerPage() {
             <div
               className="flex items-center justify-center flex-col"
               style={{
-                width: "72px",
-                height: "72px",
+                width: "96px",
+                height: "96px",
                 borderRadius: "50%",
                 background: "linear-gradient(135deg, #6b7c3f 0%, #9aad5c 100%)",
                 boxShadow: "0 0 40px rgba(107,124,63,0.6), 0 0 80px rgba(107,124,63,0.2)",
               }}
             >
-              <span style={{ fontSize: "13px", fontWeight: 500, color: "#fffdf8" }} data-testid="text-raised">
+              <span style={{ fontSize: "15px", fontWeight: 500, color: "#fffdf8" }} data-testid="text-raised">
                 {formatCurrency(fundraiser.totalRaised)}
               </span>
-              <span style={{ fontSize: "8px", letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "9px", letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)", textTransform: "uppercase" }}>
                 raised
               </span>
             </div>
 
             <div
               className="absolute flex flex-col-reverse justify-between pointer-events-none"
-              style={{ right: "-36px", top: 0, bottom: "72px" }}
+              style={{ right: "-42px", top: 0, bottom: "96px" }}
             >
               {tickMarks.map((tick) => (
                 <div
@@ -475,6 +422,21 @@ export default function ThermometerPage() {
               — Quran 5:32
             </span>
           </p>
+        </div>
+
+        <div
+          style={{
+            gridColumn: "1 / -1",
+            overflow: "hidden",
+          }}
+        >
+          <img
+            src={bottomImage}
+            alt="Action for Humanity - Gaza"
+            className="w-full object-cover"
+            style={{ height: "clamp(160px, 22vh, 280px)", opacity: 0.85 }}
+            data-testid="img-bottom"
+          />
         </div>
       </div>
 
