@@ -493,7 +493,7 @@ export default function ThermometerPage() {
           letterSpacing: "0.2em",
           textTransform: "uppercase",
           color: "rgba(42,26,14,0.55)",
-          paddingLeft: "240px",
+          paddingLeft: "260px",
           opacity: 0,
           animation: "fadeUp 0.7s 1.7s forwards",
         }}
