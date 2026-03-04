@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import confetti from "canvas-confetti";
 import { Maximize, Minimize } from "lucide-react";
 import bottomImage from "@assets/image_1772606274523.png";
+import handImage from "@assets/image_1772609649521.png";
 
 function formatCurrency(amount: number): string {
   return "$" + amount.toLocaleString();
@@ -228,22 +229,32 @@ export default function ThermometerPage() {
 
           <div style={{ width: "100%", height: "1px", marginBottom: "16px", background: "linear-gradient(to right, #9b1b1b, #b8832a 40%, transparent)", opacity: 0, animation: "fadeUp 0.6s 0.85s forwards" }} />
 
-          <p
+          <div
+            className="flex items-center gap-4"
             style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(16px, 1.8vw, 22px)",
-              fontStyle: "italic",
-              lineHeight: 1.5,
-              color: "rgba(42,26,14,0.65)",
-              maxWidth: "none",
               marginBottom: "18px",
               opacity: 0,
               animation: "fadeUp 0.8s 0.95s forwards",
             }}
           >
-            "I and the sponsor of an orphan shall be in Paradise like these two"<br/>
-            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Prophet Muhammad (ﷺ)</span>
-          </p>
+            <p
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: "clamp(16px, 1.8vw, 22px)",
+                fontStyle: "italic",
+                lineHeight: 1.5,
+                color: "rgba(42,26,14,0.65)",
+              }}
+            >
+              "I and the sponsor of an orphan shall be in Paradise like these two"<br/>
+              <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Prophet Muhammad (ﷺ)</span>
+            </p>
+            <img
+              src={handImage}
+              alt="Two fingers together"
+              style={{ width: "clamp(48px, 5vw, 72px)", height: "auto", mixBlendMode: "multiply", flexShrink: 0 }}
+            />
+          </div>
 
           <div
             className="flex"
