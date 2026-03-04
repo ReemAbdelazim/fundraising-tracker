@@ -1,18 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { type Fundraiser } from "@shared/schema";
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState, useCallback } from "react";
 import confetti from "canvas-confetti";
 import { Maximize, Minimize } from "lucide-react";
 import bottomImage from "@assets/image_1772606274523.png";
 
 function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return "$" + amount.toLocaleString();
 }
 
 function fireConfetti() {
@@ -24,82 +18,26 @@ function fireConfetti() {
       angle: 60,
       spread: 70,
       origin: { x: 0, y: 0.6 },
-      colors: ["#c9a84c", "#e8c96a", "#6b7c3f", "#9aad5c", "#fffdf8"],
+      colors: ["#9b1b1b", "#c62828", "#b8832a", "#d4a245", "#e8c878"],
     });
     confetti({
       particleCount: 4,
       angle: 120,
       spread: 70,
       origin: { x: 1, y: 0.6 },
-      colors: ["#c9a84c", "#e8c96a", "#6b7c3f", "#9aad5c", "#fffdf8"],
+      colors: ["#9b1b1b", "#c62828", "#b8832a", "#d4a245", "#e8c878"],
     });
     if (Date.now() < end) requestAnimationFrame(frame);
   };
   frame();
 }
 
-function OliveBranch({ side }: { side: "left" | "right" }) {
-  return (
-    <svg
-      viewBox="0 0 200 600"
-      xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none fixed top-1/2 -translate-y-1/2 opacity-[0.15]"
-      style={{
-        width: "180px",
-        ...(side === "left" ? { left: "-20px" } : { right: "-20px", transform: "translateY(-50%) scaleX(-1)" }),
-        zIndex: 1,
-      }}
-    >
-      <path d="M100 580 Q95 500 90 420 Q85 340 80 260 Q75 180 70 100" stroke="#9aad5c" strokeWidth="2" fill="none" />
-      <ellipse cx="75" cy="130" rx="22" ry="11" fill="#6b7c3f" transform="rotate(-30 75 130)" />
-      <ellipse cx="82" cy="165" rx="22" ry="11" fill="#6b7c3f" transform="rotate(20 82 165)" />
-      <ellipse cx="72" cy="200" rx="22" ry="11" fill="#6b7c3f" transform="rotate(-25 72 200)" />
-      <ellipse cx="80" cy="240" rx="20" ry="10" fill="#6b7c3f" transform="rotate(15 80 240)" />
-      <ellipse cx="74" cy="278" rx="20" ry="10" fill="#6b7c3f" transform="rotate(-20 74 278)" />
-      <ellipse cx="82" cy="315" rx="18" ry="9" fill="#6b7c3f" transform="rotate(10 82 315)" />
-      <ellipse cx="75" cy="355" rx="18" ry="9" fill="#6b7c3f" transform="rotate(-15 75 355)" />
-      <ellipse cx="83" cy="390" rx="16" ry="8" fill="#6b7c3f" transform="rotate(12 83 390)" />
-      <ellipse cx="77" cy="425" rx="16" ry="8" fill="#6b7c3f" transform="rotate(-10 77 425)" />
-      <circle cx="73" cy="128" r="3" fill="#9aad5c" opacity="0.6" />
-      <circle cx="81" cy="198" r="3" fill="#9aad5c" opacity="0.6" />
-      <circle cx="73" cy="275" r="2.5" fill="#9aad5c" opacity="0.5" />
-    </svg>
-  );
-}
-
-function ArchDecoration() {
-  return (
-    <div className="fixed top-0 left-1/2 -translate-x-1/2 pointer-events-none" style={{ width: "min(420px, 90vw)", zIndex: 1 }}>
-      <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", opacity: 0.12 }}>
-        <path d="M10 220 C10 100 80 20 210 10 C340 20 410 100 410 220" stroke="#c9a84c" strokeWidth="1.5" fill="none" />
-        <path d="M40 220 C40 115 100 45 210 35 C320 45 380 115 380 220" stroke="#c9a84c" strokeWidth="0.5" fill="none" opacity="0.5" />
-        <circle cx="210" cy="10" r="4" fill="#c9a84c" opacity="0.6" />
-        <circle cx="10" cy="220" r="3" fill="#c9a84c" opacity="0.4" />
-        <circle cx="410" cy="220" r="3" fill="#c9a84c" opacity="0.4" />
-      </svg>
-    </div>
-  );
-}
-
-function CrescentMoon() {
-  return (
-    <svg
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="fixed pointer-events-none"
-      style={{ top: "28px", right: "60px", width: "44px", height: "44px", opacity: 0.22, zIndex: 3, animation: "float 6s ease-in-out infinite" }}
-    >
-      <path d="M22 6 A16 16 0 1 0 36 28 A10 10 0 1 1 22 6Z" fill="#c9a84c" />
-    </svg>
-  );
-}
-
 export default function ThermometerPage() {
   const [hasTriggeredConfetti, setHasTriggeredConfetti] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const prevPercentageRef = useRef<number>(0);
+  const [animatedHeight, setAnimatedHeight] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const prevPercentageRef = useRef<number>(0);
 
   const { data: fundraiser, isLoading } = useQuery<Fundraiser>({
     queryKey: ["/api/fundraiser"],
@@ -109,6 +47,11 @@ export default function ThermometerPage() {
   const percentage = fundraiser && fundraiser.goal > 0
     ? Math.min((fundraiser.totalRaised / fundraiser.goal) * 100, 100)
     : 0;
+
+  useEffect(() => {
+    const timer = setTimeout(() => setAnimatedHeight(percentage), 400);
+    return () => clearTimeout(timer);
+  }, [percentage]);
 
   useEffect(() => {
     if (percentage >= 100 && prevPercentageRef.current < 100 && !hasTriggeredConfetti) {
@@ -132,8 +75,8 @@ export default function ThermometerPage() {
 
   if (isLoading || !fundraiser) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center" style={{ background: "#0c0c0e" }} data-testid="loading-state">
-        <div className="animate-pulse" style={{ color: "rgba(245,240,232,0.55)", fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
+      <div className="h-screen w-screen flex items-center justify-center" style={{ background: "#f7f0e3" }} data-testid="loading-state">
+        <div className="animate-pulse" style={{ color: "rgba(42,26,14,0.65)", fontFamily: "'Inter', sans-serif" }}>Loading...</div>
       </div>
     );
   }
@@ -145,319 +88,448 @@ export default function ThermometerPage() {
       ref={containerRef}
       className="h-screen w-screen relative select-none overflow-hidden"
       style={{
-        background: "#0c0c0e",
-        color: "#f5f0e8",
-        fontFamily: "'DM Sans', sans-serif",
+        background: "#f7f0e3",
+        color: "#2a1a0e",
+        fontFamily: "'Inter', sans-serif",
       }}
       data-testid="thermometer-container"
     >
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-8px); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
       `}</style>
 
       <div
         className="fixed inset-0"
         style={{
           background: `
-            radial-gradient(ellipse 70% 60% at 50% 110%, rgba(107,124,63,0.18) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 40% at 10% 20%, rgba(201,168,76,0.07) 0%, transparent 60%),
-            radial-gradient(ellipse 50% 50% at 90% 80%, rgba(184,50,50,0.06) 0%, transparent 60%),
-            #0c0c0e
+            radial-gradient(ellipse 70% 55% at 50% 105%, rgba(155,27,27,0.12) 0%, transparent 65%),
+            radial-gradient(ellipse 50% 45% at 2% 50%, rgba(184,131,42,0.10) 0%, transparent 55%),
+            radial-gradient(ellipse 40% 40% at 98% 10%, rgba(184,131,42,0.08) 0%, transparent 55%),
+            radial-gradient(ellipse 100% 50% at 50% 0%, rgba(255,255,255,0.6) 0%, transparent 60%),
+            #f7f0e3
           `,
           zIndex: 0,
         }}
       />
 
-      <ArchDecoration />
-      <OliveBranch side="left" />
-      <OliveBranch side="right" />
-      <CrescentMoon />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 1, opacity: 0.055 }}>
+        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "100%" }}>
+          <defs>
+            <pattern id="star8" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <polygon points="40,4 47,28 72,28 51,43 59,68 40,53 21,68 29,43 8,28 33,28" fill="none" stroke="#9b1b1b" strokeWidth="0.7"/>
+              <rect x="30" y="30" width="20" height="20" fill="none" stroke="#b8832a" strokeWidth="0.35" transform="rotate(45 40 40)"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="800" fill="url(#star8)"/>
+        </svg>
+      </div>
+
+      <div className="fixed top-[30px] right-0 pointer-events-none overflow-hidden" style={{ width: "520px", zIndex: 3, opacity: 0, animation: "fadeIn 1s 0.3s forwards" }}>
+        <svg viewBox="0 0 520 180" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%" }}>
+          <path d="M0 180 Q0 30 260 8 Q520 30 520 180" stroke="#b8832a" strokeWidth="2.4" fill="none"/>
+          <path d="M40 180 Q40 58 260 38 Q480 58 480 180" stroke="#9b1b1b" strokeWidth="1.0" fill="none" opacity="0.45"/>
+          <circle cx="260" cy="8" r="6" fill="#b8832a" opacity="0.95"/>
+          <circle cx="260" cy="38" r="3.5" fill="#9b1b1b" opacity="0.45"/>
+          <polygon points="118,90 125,97 118,104 111,97" fill="none" stroke="#b8832a" strokeWidth="1.4" opacity="0.6"/>
+          <polygon points="402,90 409,97 402,104 395,97" fill="none" stroke="#b8832a" strokeWidth="1.4" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <div
+        className="fixed left-0 top-0 bottom-0 pointer-events-none"
+        style={{
+          width: "4px",
+          zIndex: 3,
+          opacity: 0.8,
+          background: "linear-gradient(to bottom, transparent 0%, #9b1b1b 20%, #b8832a 50%, #9b1b1b 80%, transparent 100%)",
+        }}
+      />
+
+      <svg
+        viewBox="0 0 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="fixed pointer-events-none"
+        style={{ top: "22px", right: "36px", width: "38px", opacity: 0.5, zIndex: 4, animation: "float 7s ease-in-out infinite" }}
+      >
+        <path d="M22 5 A17 17 0 1 0 37 29 A11 11 0 1 1 22 5Z" fill="#b8832a"/>
+      </svg>
 
       <button
         onClick={toggleFullscreen}
-        className="fixed top-4 right-4 p-2.5 rounded-md transition-opacity opacity-30 hover:opacity-80"
-        style={{ zIndex: 50, background: "rgba(255,255,255,0.06)" }}
+        className="fixed top-4 left-6 p-2 rounded-md transition-opacity opacity-30 hover:opacity-80"
+        style={{ zIndex: 50, background: "rgba(0,0,0,0.06)" }}
         data-testid="button-fullscreen"
         title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       >
         {isFullscreen
-          ? <Minimize className="w-5 h-5" style={{ color: "#f5f0e8" }} />
-          : <Maximize className="w-5 h-5" style={{ color: "#f5f0e8" }} />
+          ? <Minimize className="w-4 h-4" style={{ color: "#2a1a0e" }} />
+          : <Maximize className="w-4 h-4" style={{ color: "#2a1a0e" }} />
         }
       </button>
 
       <div
         className="relative h-full w-full grid"
         style={{
-          gridTemplateColumns: "1fr 1px 420px",
-          gridTemplateRows: "auto 1fr",
+          gridTemplateColumns: "1fr 1px 520px",
           zIndex: 2,
         }}
       >
-        <div className="flex flex-col justify-center" style={{ padding: "36px 48px 24px 72px" }}>
-          <span
-            className="inline-flex items-center gap-2.5 mb-4"
-            style={{ fontSize: "11px", fontWeight: 500, letterSpacing: "0.22em", textTransform: "uppercase", color: "#c9a84c" }}
-          >
-            <span style={{ display: "block", width: "28px", height: "1px", background: "#c9a84c" }} />
-            Ramadan Iftar 2025
-          </span>
+        <div className="flex flex-col" style={{ justifyContent: "flex-start", padding: "48px 44px 0 64px", overflow: "hidden" }}>
+          <div className="flex items-center gap-3" style={{ marginBottom: "14px", opacity: 0, animation: "fadeUp 0.7s 0.3s forwards" }}>
+            <div style={{ width: "36px", height: "1.5px", background: "linear-gradient(to right, #b8832a, #9b1b1b)" }} />
+            <span style={{ fontSize: "10px", fontWeight: 600, letterSpacing: "0.26em", textTransform: "uppercase", color: "#b8832a" }}>
+              Ramadan Iftar 2025 &nbsp;·&nbsp; Waterloo, Ontario
+            </span>
+          </div>
 
-          <p style={{ fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)", marginBottom: "10px" }}>
-            UW Orphan Sponsorship Program
-          </p>
+          <div className="flex items-center gap-2" style={{ marginBottom: "14px", opacity: 0, animation: "fadeUp 0.7s 0.45s forwards" }}>
+            <div style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#9b1b1b", flexShrink: 0 }} />
+            <span style={{ fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(42,26,14,0.65)" }}>
+              UW Orphan Sponsorship Program × Actions for Humanity
+            </span>
+          </div>
 
           <h1
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontWeight: 300,
-              fontSize: "clamp(36px, 4.5vw, 60px)",
-              lineHeight: 1.05,
-              letterSpacing: "-0.01em",
-              color: "#fffdf8",
-              marginBottom: "4px",
+              fontFamily: "'Playfair Display', serif",
+              fontWeight: 900,
+              fontSize: "clamp(38px, 4.8vw, 64px)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
+              color: "#6e0f0f",
+              marginBottom: "5px",
+              opacity: 0,
+              animation: "fadeUp 0.8s 0.6s forwards",
             }}
           >
-            Extending the <em style={{ fontStyle: "italic", color: "#e8c96a" }}>Olive Branch</em>
+            Extending<br/>
+            <span
+              style={{
+                display: "block",
+                fontStyle: "italic",
+                fontWeight: 700,
+                background: "linear-gradient(120deg, #6e0f0f 0%, #9b1b1b 40%, #b8832a 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              the Olive Branch
+            </span>
           </h1>
 
           <p
             style={{
               fontFamily: "'Amiri', serif",
-              fontSize: "clamp(16px, 2vw, 22px)",
-              color: "#9aad5c",
-              letterSpacing: "0.04em",
-              marginBottom: "16px",
+              fontSize: "clamp(16px, 1.8vw, 22px)",
+              color: "#b8832a",
               direction: "rtl",
+              letterSpacing: "0.05em",
+              marginBottom: "16px",
+              opacity: 0,
+              animation: "fadeUp 0.8s 0.75s forwards",
             }}
           >
-            &#x645;&#x62F;&#x651; &#x63A;&#x635;&#x646; &#x627;&#x644;&#x632;&#x64A;&#x62A;&#x648;&#x646;
+            مدّ غصن الزيتون
           </p>
 
-          <div style={{ width: "60px", height: "1px", background: "linear-gradient(to right, #c9a84c, transparent)", marginBottom: "16px" }} />
+          <div style={{ width: "100%", height: "1px", marginBottom: "16px", background: "linear-gradient(to right, #9b1b1b, #b8832a 40%, transparent)", opacity: 0, animation: "fadeUp 0.6s 0.85s forwards" }} />
 
-          <div className="flex items-start gap-6" style={{ marginBottom: "16px" }}>
-            <p
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "clamp(14px, 1.4vw, 17px)",
-                fontWeight: 300,
-                fontStyle: "italic",
-                lineHeight: 1.6,
-                color: "rgba(245,240,232,0.78)",
-                flex: "1 1 0",
-                minWidth: 0,
-              }}
-            >
-              Every olive tree in Palestine tells a story of roots, resilience, and return.
-              Tonight, over the shared table of iftar, we extend that branch —
-              and invite you to help an orphan reach tomorrow.
-            </p>
+          <p
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontSize: "clamp(12.5px, 1.3vw, 15px)",
+              fontStyle: "italic",
+              lineHeight: 1.7,
+              color: "rgba(42,26,14,0.65)",
+              maxWidth: "400px",
+              marginBottom: "18px",
+              opacity: 0,
+              animation: "fadeUp 0.8s 0.95s forwards",
+            }}
+          >
+            Every olive tree in Palestine tells a story of <strong style={{ fontStyle: "normal", color: "#2a1a0e", fontWeight: 400 }}>roots, resilience, and return.</strong><br/>
+            Tonight, over the shared table of iftar, we extend that branch —<br/>
+            and invite you to give an orphan a tomorrow.
+          </p>
 
-            <div style={{ width: "1px", height: "80px", background: "rgba(255,255,255,0.1)", flexShrink: 0, alignSelf: "center" }} />
-
-            <div className="flex items-center gap-7" style={{ flexShrink: 0 }}>
-              <div className="flex flex-col gap-0.5 items-center">
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "28px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-raised">
-                  {formatCurrency(fundraiser.totalRaised)}
-                </span>
-                <span style={{ fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
-                  Raised tonight
-                </span>
-              </div>
-              <div style={{ width: "1px", height: "36px", background: "rgba(255,255,255,0.1)" }} />
-              <div className="flex flex-col gap-0.5 items-center">
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "28px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-goal">
-                  {formatCurrency(fundraiser.goal)}
-                </span>
-                <span style={{ fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
-                  Our goal
-                </span>
-              </div>
-              <div style={{ width: "1px", height: "36px", background: "rgba(255,255,255,0.1)" }} />
-              <div className="flex flex-col gap-0.5 items-center">
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "28px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-donations">
-                  {fundraiser.donations.length}
-                </span>
-                <span style={{ fontSize: "9px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
-                  {fundraiser.donations.length === 1 ? "Donation" : "Donations"} so far
-                </span>
-              </div>
+          <div
+            className="flex"
+            style={{
+              marginBottom: "18px",
+              border: "1px solid rgba(155,27,27,0.2)",
+              borderRadius: "2px",
+              overflow: "hidden",
+              opacity: 0,
+              animation: "fadeUp 0.8s 1.05s forwards",
+            }}
+          >
+            <div style={{ flex: 1, padding: "11px 16px", background: "rgba(255,255,255,0.45)", borderRight: "1px solid rgba(155,27,27,0.15)" }}>
+              <span
+                style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(17px, 2vw, 24px)", fontWeight: 700, color: "#6e0f0f", display: "block", lineHeight: 1 }}
+                data-testid="text-left-raised"
+              >
+                {formatCurrency(fundraiser.totalRaised)}
+              </span>
+              <span style={{ fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(42,26,14,0.38)", display: "block", marginTop: "4px" }}>
+                Raised tonight
+              </span>
+            </div>
+            <div style={{ flex: 1, padding: "11px 16px", background: "rgba(255,255,255,0.45)", borderRight: "1px solid rgba(155,27,27,0.15)" }}>
+              <span
+                style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(17px, 2vw, 24px)", fontWeight: 700, color: "#6e0f0f", display: "block", lineHeight: 1 }}
+                data-testid="text-left-goal"
+              >
+                {formatCurrency(fundraiser.goal)}
+              </span>
+              <span style={{ fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(42,26,14,0.38)", display: "block", marginTop: "4px" }}>
+                Our goal
+              </span>
+            </div>
+            <div style={{ flex: 1, padding: "11px 16px", background: "rgba(255,255,255,0.45)" }}>
+              <span
+                style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(17px, 2vw, 24px)", fontWeight: 700, color: "#6e0f0f", display: "block", lineHeight: 1 }}
+                data-testid="text-left-donations"
+              >
+                {fundraiser.donations.length}
+              </span>
+              <span style={{ fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", color: "rgba(42,26,14,0.38)", display: "block", marginTop: "4px" }}>
+                Donations
+              </span>
             </div>
           </div>
 
-          <div className="flex gap-1.5">
-            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#111", border: "1px solid rgba(255,255,255,0.15)" }} />
-            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "white" }} />
-            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#6b7c3f" }} />
-            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#b83232" }} />
+          <div className="flex gap-[5px]" style={{ marginBottom: 0, opacity: 0, animation: "fadeUp 0.6s 1.1s forwards" }}>
+            <span style={{ display: "block", height: "3px", width: "26px", borderRadius: "99px", background: "#1a1a1a" }} />
+            <span style={{ display: "block", height: "3px", width: "26px", borderRadius: "99px", background: "#ffffff", border: "1px solid rgba(42,26,14,0.15)" }} />
+            <span style={{ display: "block", height: "3px", width: "26px", borderRadius: "99px", background: "#007a3d" }} />
+            <span style={{ display: "block", height: "3px", width: "26px", borderRadius: "99px", background: "#ce1126" }} />
+          </div>
+
+          <div
+            style={{
+              flex: 1,
+              minHeight: 0,
+              margin: "16px -44px 0 -64px",
+              position: "relative",
+              overflow: "hidden",
+              opacity: 0,
+              animation: "fadeIn 1.4s 1.1s forwards",
+            }}
+          >
+            <img
+              src={bottomImage}
+              alt="Action for Humanity"
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%", display: "block" }}
+              data-testid="img-bottom"
+            />
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: "linear-gradient(to bottom, rgba(247,240,227,0.85) 0%, rgba(247,240,227,0.0) 30%), linear-gradient(to top, rgba(247,240,227,0.5) 0%, rgba(247,240,227,0.0) 40%)",
+                pointerEvents: "none",
+              }}
+            />
           </div>
         </div>
 
-        <div style={{ background: "linear-gradient(to bottom, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent)", alignSelf: "stretch", gridRow: "1 / -1" }} />
+        <div style={{ background: "linear-gradient(to bottom, transparent 5%, rgba(155,27,27,0.25) 25%, rgba(184,131,42,0.35) 50%, rgba(155,27,27,0.25) 75%, transparent 95%)" }} />
 
-        <div className="flex flex-col items-center justify-center" style={{ padding: "32px 48px", background: "rgba(255,255,255,0.018)", gridRow: "1 / -1" }}>
+        <div
+          className="flex flex-col items-center justify-center relative overflow-hidden"
+          style={{
+            padding: "36px 52px",
+            background: "linear-gradient(165deg, rgba(255,255,255,0.55) 0%, rgba(237,224,200,0.3) 100%)",
+          }}
+        >
           <div
             style={{
-              background: "linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%)",
-              color: "#0c0c0e",
-              fontSize: "14px",
-              fontWeight: 500,
-              letterSpacing: "0.15em",
+              position: "absolute",
+              inset: 0,
+              pointerEvents: "none",
+              backgroundImage: "repeating-linear-gradient(-45deg, rgba(184,131,42,0.04) 0px, rgba(184,131,42,0.04) 1px, transparent 1px, transparent 14px)",
+            }}
+          />
+
+          <div
+            style={{
+              background: "linear-gradient(135deg, #9b1b1b 0%, #6e0f0f 100%)",
+              color: "#fffdf8",
+              fontSize: "11px",
+              fontWeight: 600,
+              letterSpacing: "0.2em",
               textTransform: "uppercase",
-              padding: "10px 28px",
-              borderRadius: "40px",
+              padding: "9px 24px",
+              borderRadius: "99px",
               marginBottom: "24px",
-              boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
+              boxShadow: "0 4px 20px rgba(155,27,27,0.3)",
+              position: "relative",
+              zIndex: 1,
+              opacity: 0,
+              animation: "fadeUp 0.7s 0.4s forwards",
             }}
             data-testid="text-goal"
           >
             Goal: {formatCurrency(fundraiser.goal)}
           </div>
 
-          <div className="relative flex flex-col items-center" style={{ width: "140px", marginBottom: "24px" }}>
-            <div
-              className="relative"
-              style={{
-                width: "80px",
-                height: "clamp(320px, 46vh, 500px)",
-                borderRadius: "40px 40px 0 0",
-                background: "rgba(255,255,255,0.07)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                overflow: "hidden",
-                marginBottom: "-1px",
-              }}
-            >
-              <motion.div
-                style={{
-                  position: "absolute",
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  background: "linear-gradient(to top, #6b7c3f 0%, #9aad5c 60%, #e8c96a 100%)",
-                  borderRadius: "40px 40px 0 0",
-                  boxShadow: "0 0 30px rgba(107,124,63,0.5)",
-                }}
-                initial={{ height: "0%" }}
-                animate={{ height: `${percentage}%` }}
-                transition={{ duration: 1.5, ease: [0.23, 1, 0.32, 1] }}
-              />
-            </div>
-
-            <div
-              className="flex items-center justify-center flex-col"
-              style={{
-                width: "120px",
-                height: "120px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #6b7c3f 0%, #9aad5c 100%)",
-                boxShadow: "0 0 40px rgba(107,124,63,0.6), 0 0 80px rgba(107,124,63,0.2)",
-              }}
-            >
-              <span style={{ fontSize: "18px", fontWeight: 500, color: "#fffdf8" }} data-testid="text-raised">
-                {formatCurrency(fundraiser.totalRaised)}
-              </span>
-              <span style={{ fontSize: "10px", letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)", textTransform: "uppercase" }}>
-                raised
-              </span>
-            </div>
-
-            <div
-              className="absolute flex flex-col-reverse justify-between pointer-events-none"
-              style={{ right: "-48px", top: 0, bottom: "120px" }}
-            >
-              {tickMarks.map((tick) => (
-                <div
-                  key={tick}
-                  className="flex items-center gap-1.5"
-                  style={{ fontSize: "11px", color: "rgba(245,240,232,0.55)", letterSpacing: "0.05em" }}
-                >
-                  <span style={{ display: "block", width: "10px", height: "1px", background: "rgba(255,255,255,0.15)" }} />
-                  {tick}%
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <motion.div
-            key={percentage.toFixed(1)}
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(64px, 9vw, 100px)",
-              fontWeight: 600,
-              color: percentage >= 100 ? "#e8c96a" : "#9aad5c",
-              lineHeight: 1,
-              marginBottom: "6px",
-            }}
-            data-testid="text-percentage"
+          <div
+            className="relative flex items-start"
+            style={{ marginBottom: "22px", opacity: 0, animation: "fadeUp 0.8s 0.6s forwards" }}
           >
-            {percentage.toFixed(0)}%
-          </motion.div>
+            <div className="flex flex-col items-center">
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  width: "52px",
+                  height: "310px",
+                  borderRadius: "26px 26px 0 0",
+                  background: "rgba(255,255,255,0.65)",
+                  border: "1px solid rgba(155,27,27,0.18)",
+                  boxShadow: "inset 0 2px 8px rgba(155,27,27,0.07)",
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    background: "linear-gradient(to top, #6e0f0f 0%, #9b1b1b 40%, #b8832a 80%, #e8c878 100%)",
+                    borderRadius: "26px 26px 0 0",
+                    height: `${animatedHeight}%`,
+                    transition: "height 1.8s cubic-bezier(0.16, 1, 0.3, 1)",
+                    boxShadow: "0 0 20px rgba(155,27,27,0.4)",
+                  }}
+                  data-testid="thermo-fill"
+                />
 
-          <div style={{ fontSize: "13px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)", marginBottom: "8px" }}>
-            {percentage >= 100 ? "Goal Reached!" : "of goal reached"}
+                <div
+                  className="absolute flex flex-col-reverse justify-between pointer-events-none"
+                  style={{ right: "-48px", top: 0, bottom: 0, padding: "2px 0" }}
+                >
+                  {tickMarks.map((tick) => (
+                    <div
+                      key={tick}
+                      className="flex items-center gap-1"
+                      style={{ fontSize: "9px", color: "rgba(42,26,14,0.38)", letterSpacing: "0.05em" }}
+                    >
+                      <span style={{ display: "block", width: "8px", height: "1px", background: "rgba(155,27,27,0.2)" }} />
+                      {tick}%
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                className="flex items-center justify-center flex-col"
+                style={{
+                  width: "86px",
+                  height: "86px",
+                  borderRadius: "50%",
+                  background: "linear-gradient(135deg, #9b1b1b 0%, #6e0f0f 100%)",
+                  border: "2px solid rgba(255,255,255,0.4)",
+                  boxShadow: "0 4px 28px rgba(155,27,27,0.45), 0 0 60px rgba(155,27,27,0.15)",
+                  marginTop: "-1px",
+                }}
+              >
+                <span
+                  style={{ fontFamily: "'Playfair Display', serif", fontSize: "15px", fontWeight: 700, color: "#fffdf8", lineHeight: 1 }}
+                  data-testid="text-raised"
+                >
+                  {formatCurrency(fundraiser.totalRaised)}
+                </span>
+                <span style={{ fontSize: "7px", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", marginTop: "3px" }}>
+                  raised
+                </span>
+              </div>
+            </div>
           </div>
 
-          {fundraiser.donations.length > 0 && (
-            <div style={{ fontSize: "13px", color: "#c9a84c", letterSpacing: "0.05em", marginBottom: "20px" }} data-testid="text-donation-count">
-              {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
+          <div className="text-center relative" style={{ zIndex: 1, marginBottom: "6px", opacity: 0, animation: "fadeUp 0.8s 0.85s forwards" }}>
+            <div
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: "clamp(64px, 9vw, 100px)",
+                fontWeight: 900,
+                lineHeight: 1,
+                background: "linear-gradient(120deg, #6e0f0f 0%, #9b1b1b 40%, #b8832a 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+              data-testid="text-percentage"
+            >
+              {percentage.toFixed(0)}%
             </div>
-          )}
+            <div style={{ fontSize: "9px", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(42,26,14,0.38)", marginBottom: "8px" }}>
+              {percentage >= 100 ? "Goal Reached!" : "of goal reached"}
+            </div>
 
-          <p
+            {fundraiser.donations.length > 0 && (
+              <div
+                className="inline-flex items-center gap-1.5"
+                style={{
+                  background: "rgba(155,27,27,0.08)",
+                  border: "1px solid rgba(155,27,27,0.2)",
+                  borderRadius: "99px",
+                  padding: "5px 14px",
+                  fontSize: "10px",
+                  letterSpacing: "0.1em",
+                  color: "#9b1b1b",
+                  marginBottom: "20px",
+                }}
+                data-testid="text-donation-count"
+              >
+                <span style={{ fontSize: "7px", color: "#b8832a" }}>✦</span>
+                {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
+              </div>
+            )}
+          </div>
+
+          <div
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "16px",
-              fontStyle: "italic",
-              color: "rgba(245,240,232,0.55)",
+              background: "rgba(255,255,255,0.55)",
+              border: "1px solid rgba(155,27,27,0.15)",
+              borderRadius: "2px",
+              padding: "14px 18px",
               textAlign: "center",
               maxWidth: "300px",
-              lineHeight: 1.6,
+              position: "relative",
+              zIndex: 1,
+              boxShadow: "0 2px 12px rgba(155,27,27,0.07)",
+              opacity: 0,
+              animation: "fadeUp 0.8s 1.1s forwards",
             }}
           >
-            "Whoever saves one life, it is as if they have saved all of mankind."<br />
-            <span style={{ color: "#c9a84c", fontSize: "13px", fontStyle: "normal", letterSpacing: "0.1em" }}>
+            <p style={{ fontFamily: "'Playfair Display', serif", fontSize: "12.5px", fontStyle: "italic", color: "rgba(42,26,14,0.65)", lineHeight: 1.6, marginBottom: "8px" }}>
+              "Whoever saves one life, it is as if they have saved all of mankind."
+            </p>
+            <p style={{ fontSize: "9px", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>
               — Quran 5:32
-            </span>
-          </p>
-        </div>
-
-        <div
-          style={{
-            gridColumn: "1 / 2",
-            overflow: "hidden",
-            position: "relative",
-          }}
-        >
-          <img
-            src={bottomImage}
-            alt="Action for Humanity - Gaza"
-            className="w-full h-full object-contain"
-            style={{ opacity: 0.9 }}
-            data-testid="img-bottom"
-          />
+            </p>
+          </div>
         </div>
       </div>
 
       <p
         className="fixed left-0 right-0 text-center"
         style={{
-          bottom: "22px",
-          zIndex: 3,
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "11px",
-          fontStyle: "italic",
-          letterSpacing: "0.15em",
-          color: "rgba(245,240,232,0.28)",
+          bottom: "16px",
+          zIndex: 4,
+          fontSize: "10px",
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          color: "rgba(42,26,14,0.38)",
+          opacity: 0,
+          animation: "fadeUp 0.7s 1.7s forwards",
         }}
       >
-        UWOSP &times; Actions for Humanity
+        UWOSP × Actions for Humanity &nbsp;·&nbsp; Ramadan 1446
       </p>
     </div>
   );
