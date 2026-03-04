@@ -1,18 +1,26 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const donationSchema = z.object({
+  id: z.string(),
+  amount: z.number().positive(),
+  createdAt: z.string(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const fundraiserSchema = z.object({
+  goal: z.number().positive(),
+  totalRaised: z.number().min(0),
+  donations: z.array(donationSchema),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const insertDonationSchema = z.object({
+  amount: z.number().positive("Donation amount must be greater than 0"),
+});
+
+export const setGoalSchema = z.object({
+  goal: z.number().positive("Goal must be greater than 0"),
+});
+
+export type Donation = z.infer<typeof donationSchema>;
+export type Fundraiser = z.infer<typeof fundraiserSchema>;
+export type InsertDonation = z.infer<typeof insertDonationSchema>;
+export type SetGoal = z.infer<typeof setGoalSchema>;

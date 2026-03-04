@@ -1,37 +1,41 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type Donation, type Fundraiser } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getFundraiser(): Promise<Fundraiser>;
+  setGoal(goal: number): Promise<Fundraiser>;
+  addDonation(amount: number): Promise<Fundraiser>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private fundraiser: Fundraiser;
 
   constructor() {
-    this.users = new Map();
+    this.fundraiser = {
+      goal: 10000,
+      totalRaised: 0,
+      donations: [],
+    };
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getFundraiser(): Promise<Fundraiser> {
+    return { ...this.fundraiser, donations: [...this.fundraiser.donations] };
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async setGoal(goal: number): Promise<Fundraiser> {
+    this.fundraiser.goal = goal;
+    return this.getFundraiser();
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async addDonation(amount: number): Promise<Fundraiser> {
+    const donation: Donation = {
+      id: randomUUID(),
+      amount,
+      createdAt: new Date().toISOString(),
+    };
+    this.fundraiser.donations.push(donation);
+    this.fundraiser.totalRaised += amount;
+    return this.getFundraiser();
   }
 }
 
