@@ -212,8 +212,8 @@ export default function ThermometerPage() {
               <div
                 className="relative flex items-center justify-center -mt-2"
                 style={{
-                  width: "130px",
-                  height: "130px",
+                  width: "150px",
+                  height: "150px",
                   borderRadius: "50%",
                   background: percentage > 0
                     ? "radial-gradient(circle at 35% 35%, #60a5fa, #3b82f6, #1e6dd4, #1554b0)"
@@ -238,7 +238,7 @@ export default function ThermometerPage() {
                   />
                 )}
                 <span
-                  className="text-sm font-bold relative z-10"
+                  className="text-base font-bold relative z-10"
                   style={{
                     color: percentage > 0 ? "white" : "#94a3b8",
                     textShadow: percentage > 0 ? "0 1px 4px rgba(0,0,0,0.3)" : "none",
@@ -262,7 +262,7 @@ export default function ThermometerPage() {
               <span
                 className="font-black leading-none block"
                 style={{
-                  fontSize: "clamp(4.5rem, 12vw, 9rem)",
+                  fontSize: "clamp(3.5rem, 10vw, 7rem)",
                   background: percentage >= 100
                     ? "linear-gradient(180deg, #F5D060, #D4A017, #C6930A)"
                     : "linear-gradient(180deg, #60a5fa, #3b82f6, #1e6dd4)",
