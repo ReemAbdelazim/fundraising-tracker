@@ -111,7 +111,7 @@ export default function ThermometerPage() {
         }
       </button>
 
-      <div className="h-full flex-shrink-0 flex items-center justify-center bg-white dark:bg-slate-950" style={{ width: "55%" }}>
+      <div className="h-full flex-shrink-0 flex items-center justify-center bg-white dark:bg-slate-950" style={{ width: "60%" }}>
         <img
           src={campaignImage}
           alt="Sponsor an Orphan, Support a Family"
@@ -120,8 +120,8 @@ export default function ThermometerPage() {
         />
       </div>
 
-      <div className="flex-1 flex items-center justify-end pr-4 lg:pr-8 pl-4 bg-gradient-to-br from-slate-50 via-blue-50/20 to-white dark:from-slate-900 dark:via-blue-950/10 dark:to-slate-950">
-        <div className="flex items-center justify-end gap-6 lg:gap-10 w-full h-full max-h-[700px]">
+      <div className="flex-1 flex items-center justify-center p-4 lg:p-6 bg-gradient-to-br from-slate-50 via-blue-50/20 to-white dark:from-slate-900 dark:via-blue-950/10 dark:to-slate-950">
+        <div className="flex items-center justify-center gap-6 lg:gap-10 w-full h-full max-h-[700px]">
 
           <div className="flex flex-col items-center h-full max-h-[620px] relative" style={{ minWidth: "160px" }}>
             <div
