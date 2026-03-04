@@ -85,8 +85,8 @@ export default function ThermometerPage() {
 
   if (isLoading || !fundraiser) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950" data-testid="loading-state">
-        <div className="animate-pulse text-muted-foreground text-xl">Loading thermometer...</div>
+      <div className="h-screen w-screen flex items-center justify-center bg-black" data-testid="loading-state">
+        <div className="animate-pulse text-white/60 text-xl">Loading thermometer...</div>
       </div>
     );
   }
@@ -96,22 +96,22 @@ export default function ThermometerPage() {
   return (
     <div
       ref={containerRef}
-      className="h-screen w-screen flex bg-white dark:bg-slate-950 relative select-none"
+      className="h-screen w-screen flex bg-black relative select-none"
       data-testid="thermometer-container"
     >
       <button
         onClick={toggleFullscreen}
-        className="absolute top-4 right-4 z-50 p-2.5 rounded-md bg-black/5 dark:bg-white/10 backdrop-blur-sm transition-opacity opacity-40 hover:opacity-100"
+        className="absolute top-4 right-4 z-50 p-2.5 rounded-md bg-white/10 backdrop-blur-sm transition-opacity opacity-40 hover:opacity-100"
         data-testid="button-fullscreen"
         title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       >
         {isFullscreen
-          ? <Minimize className="w-5 h-5 text-slate-600 dark:text-slate-300" />
-          : <Maximize className="w-5 h-5 text-slate-600 dark:text-slate-300" />
+          ? <Minimize className="w-5 h-5 text-white" />
+          : <Maximize className="w-5 h-5 text-white" />
         }
       </button>
 
-      <div className="h-full flex-shrink-0 flex items-center justify-center bg-white dark:bg-slate-950" style={{ width: "60%" }}>
+      <div className="h-full flex-shrink-0 flex items-center justify-center bg-black" style={{ width: "60%" }}>
         <img
           src={campaignImage}
           alt="Sponsor an Orphan, Support a Family"
@@ -120,7 +120,7 @@ export default function ThermometerPage() {
         />
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-4 lg:p-6 bg-gradient-to-br from-slate-50 via-blue-50/20 to-white dark:from-slate-900 dark:via-blue-950/10 dark:to-slate-950">
+      <div className="flex-1 flex items-center justify-center p-4 lg:p-6 bg-black">
         <div className="flex items-center justify-center gap-6 lg:gap-10 w-full h-full max-h-[700px]">
 
           <div className="flex flex-col items-center h-full max-h-[620px] relative" style={{ minWidth: "160px" }}>
@@ -142,10 +142,10 @@ export default function ThermometerPage() {
                 className="relative flex-1 rounded-t-full"
                 style={{
                   width: "90px",
-                  background: "linear-gradient(to right, #d1d5db, #e5e7eb, #f3f4f6, #e5e7eb, #d1d5db)",
-                  border: "4px solid #b0b8c4",
+                  background: "linear-gradient(to right, #2a2a2a, #333, #3a3a3a, #333, #2a2a2a)",
+                  border: "4px solid #555",
                   borderBottom: "none",
-                  boxShadow: "inset 4px 0 8px rgba(0,0,0,0.06), inset -4px 0 8px rgba(0,0,0,0.06)",
+                  boxShadow: "inset 4px 0 8px rgba(0,0,0,0.2), inset -4px 0 8px rgba(0,0,0,0.2)",
                 }}
               >
                 <div
@@ -187,8 +187,8 @@ export default function ThermometerPage() {
                       right: "-48px",
                     }}
                   >
-                    <div className="w-3.5 h-0.5 bg-slate-400 dark:bg-slate-500" />
-                    <span className="ml-1.5 text-xs text-muted-foreground font-medium whitespace-nowrap">
+                    <div className="w-3.5 h-0.5 bg-white/40" />
+                    <span className="ml-1.5 text-xs text-white font-medium whitespace-nowrap">
                       {tick}%
                     </span>
                   </div>
@@ -204,7 +204,7 @@ export default function ThermometerPage() {
                       left: "-18px",
                     }}
                   >
-                    <div className="w-3.5 h-0.5 bg-slate-400 dark:bg-slate-500" />
+                    <div className="w-3.5 h-0.5 bg-white/40" />
                   </div>
                 ))}
               </div>
@@ -217,8 +217,8 @@ export default function ThermometerPage() {
                   borderRadius: "50%",
                   background: percentage > 0
                     ? "radial-gradient(circle at 35% 35%, #60a5fa, #3b82f6, #1e6dd4, #1554b0)"
-                    : "radial-gradient(circle at 35% 35%, #f3f4f6, #e5e7eb, #d1d5db)",
-                  border: "4px solid #b0b8c4",
+                    : "radial-gradient(circle at 35% 35%, #3a3a3a, #2a2a2a, #1a1a1a)",
+                  border: "4px solid #555",
                   boxShadow: percentage > 0
                     ? "0 8px 32px rgba(59, 130, 246, 0.45), inset 0 4px 12px rgba(255,255,255,0.2)"
                     : "inset 4px 0 8px rgba(0,0,0,0.06)",
@@ -240,7 +240,7 @@ export default function ThermometerPage() {
                 <span
                   className="text-base font-bold relative z-10"
                   style={{
-                    color: percentage > 0 ? "white" : "#94a3b8",
+                    color: "white",
                     textShadow: percentage > 0 ? "0 1px 4px rgba(0,0,0,0.3)" : "none",
                   }}
                   data-testid="text-raised"
@@ -278,7 +278,7 @@ export default function ThermometerPage() {
                 {percentage.toFixed(0)}%
               </span>
               <span
-                className="text-base text-muted-foreground font-medium mt-2 block"
+                className="text-base text-white font-medium mt-2 block"
                 style={{ letterSpacing: "0.1em" }}
               >
                 {percentage >= 100 ? "GOAL REACHED!" : "OF GOAL REACHED"}
@@ -287,7 +287,7 @@ export default function ThermometerPage() {
 
             {fundraiser.donations.length > 0 && (
               <div className="mt-5">
-                <p className="text-center text-sm text-muted-foreground" data-testid="text-donation-count">
+                <p className="text-center text-sm text-white/70" data-testid="text-donation-count">
                   {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
                 </p>
               </div>
