@@ -241,8 +241,8 @@ export default function ThermometerPage() {
               animation: "fadeUp 0.8s 0.95s forwards",
             }}
           >
-            "I and the sponsor of an orphan shall be in Paradise like these two"
-            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a", marginLeft: "12px" }}>— Prophet Muhammad (ﷺ)</span>
+            "I and the sponsor of an orphan shall be in Paradise like these two"<br/>
+            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Prophet Muhammad (ﷺ)</span>
           </p>
 
           <div
