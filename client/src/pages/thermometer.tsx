@@ -231,18 +231,18 @@ export default function ThermometerPage() {
           <p
             style={{
               fontFamily: "'Playfair Display', serif",
-              fontSize: "clamp(12.5px, 1.3vw, 15px)",
+              fontSize: "clamp(16px, 1.8vw, 22px)",
               fontStyle: "italic",
-              lineHeight: 1.7,
+              lineHeight: 1.5,
               color: "rgba(42,26,14,0.65)",
-              maxWidth: "400px",
+              maxWidth: "none",
               marginBottom: "18px",
               opacity: 0,
               animation: "fadeUp 0.8s 0.95s forwards",
             }}
           >
-            "Whoever saves one life, it is as if they have saved all of mankind."<br/><br/>
-            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a" }}>— Quran 5:32</span>
+            "Whoever saves one life, it is as if they have saved all of mankind."
+            <span style={{ fontStyle: "normal", fontSize: "clamp(10px, 1vw, 12px)", letterSpacing: "0.16em", textTransform: "uppercase", color: "#b8832a", marginLeft: "12px" }}>— Quran 5:32</span>
           </p>
 
           <div
