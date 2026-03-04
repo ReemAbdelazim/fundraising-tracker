@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState, useCallback } from "react";
 import confetti from "canvas-confetti";
 import { Maximize, Minimize } from "lucide-react";
-import campaignImage from "@assets/image_1772603546480.png";
+import campaignImage from "@assets/image_1772603720793.png";
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -111,11 +111,11 @@ export default function ThermometerPage() {
         }
       </button>
 
-      <div className="h-full flex-shrink-0" style={{ width: "38%" }}>
+      <div className="h-full flex-shrink-0 flex items-center justify-center bg-white dark:bg-slate-950" style={{ width: "42%" }}>
         <img
           src={campaignImage}
           alt="Sponsor an Orphan, Support a Family"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-contain"
           data-testid="img-campaign"
         />
       </div>
