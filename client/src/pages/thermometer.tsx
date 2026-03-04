@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState, useCallback } from "react";
 import confetti from "canvas-confetti";
 import { Maximize, Minimize } from "lucide-react";
-import campaignImage from "@assets/image_1772603720793.png";
+import bottomImage from "@assets/image_1772606274523.png";
 
 function formatCurrency(amount: number): string {
   return new Intl.NumberFormat("en-US", {
@@ -18,29 +18,81 @@ function formatCurrency(amount: number): string {
 function fireConfetti() {
   const duration = 5000;
   const end = Date.now() + duration;
-
   const frame = () => {
     confetti({
       particleCount: 4,
       angle: 60,
       spread: 70,
       origin: { x: 0, y: 0.6 },
-      colors: ["#FFD700", "#3b82f6", "#60a5fa", "#FFA500", "#ffffff"],
+      colors: ["#c9a84c", "#e8c96a", "#6b7c3f", "#9aad5c", "#fffdf8"],
     });
     confetti({
       particleCount: 4,
       angle: 120,
       spread: 70,
       origin: { x: 1, y: 0.6 },
-      colors: ["#FFD700", "#3b82f6", "#60a5fa", "#FFA500", "#ffffff"],
+      colors: ["#c9a84c", "#e8c96a", "#6b7c3f", "#9aad5c", "#fffdf8"],
     });
-
-    if (Date.now() < end) {
-      requestAnimationFrame(frame);
-    }
+    if (Date.now() < end) requestAnimationFrame(frame);
   };
-
   frame();
+}
+
+function OliveBranch({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      viewBox="0 0 200 600"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none fixed top-1/2 -translate-y-1/2 opacity-[0.15]"
+      style={{
+        width: "180px",
+        ...(side === "left" ? { left: "-20px" } : { right: "-20px", transform: "translateY(-50%) scaleX(-1)" }),
+        zIndex: 1,
+      }}
+    >
+      <path d="M100 580 Q95 500 90 420 Q85 340 80 260 Q75 180 70 100" stroke="#9aad5c" strokeWidth="2" fill="none" />
+      <ellipse cx="75" cy="130" rx="22" ry="11" fill="#6b7c3f" transform="rotate(-30 75 130)" />
+      <ellipse cx="82" cy="165" rx="22" ry="11" fill="#6b7c3f" transform="rotate(20 82 165)" />
+      <ellipse cx="72" cy="200" rx="22" ry="11" fill="#6b7c3f" transform="rotate(-25 72 200)" />
+      <ellipse cx="80" cy="240" rx="20" ry="10" fill="#6b7c3f" transform="rotate(15 80 240)" />
+      <ellipse cx="74" cy="278" rx="20" ry="10" fill="#6b7c3f" transform="rotate(-20 74 278)" />
+      <ellipse cx="82" cy="315" rx="18" ry="9" fill="#6b7c3f" transform="rotate(10 82 315)" />
+      <ellipse cx="75" cy="355" rx="18" ry="9" fill="#6b7c3f" transform="rotate(-15 75 355)" />
+      <ellipse cx="83" cy="390" rx="16" ry="8" fill="#6b7c3f" transform="rotate(12 83 390)" />
+      <ellipse cx="77" cy="425" rx="16" ry="8" fill="#6b7c3f" transform="rotate(-10 77 425)" />
+      <circle cx="73" cy="128" r="3" fill="#9aad5c" opacity="0.6" />
+      <circle cx="81" cy="198" r="3" fill="#9aad5c" opacity="0.6" />
+      <circle cx="73" cy="275" r="2.5" fill="#9aad5c" opacity="0.5" />
+    </svg>
+  );
+}
+
+function ArchDecoration() {
+  return (
+    <div className="fixed top-0 left-1/2 -translate-x-1/2 pointer-events-none" style={{ width: "min(420px, 90vw)", zIndex: 1 }}>
+      <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", opacity: 0.12 }}>
+        <path d="M10 220 C10 100 80 20 210 10 C340 20 410 100 410 220" stroke="#c9a84c" strokeWidth="1.5" fill="none" />
+        <path d="M40 220 C40 115 100 45 210 35 C320 45 380 115 380 220" stroke="#c9a84c" strokeWidth="0.5" fill="none" opacity="0.5" />
+        <circle cx="210" cy="10" r="4" fill="#c9a84c" opacity="0.6" />
+        <circle cx="10" cy="220" r="3" fill="#c9a84c" opacity="0.4" />
+        <circle cx="410" cy="220" r="3" fill="#c9a84c" opacity="0.4" />
+      </svg>
+    </div>
+  );
+}
+
+function CrescentMoon() {
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="fixed pointer-events-none"
+      style={{ top: "28px", right: "60px", width: "44px", height: "44px", opacity: 0.22, zIndex: 3, animation: "float 6s ease-in-out infinite" }}
+    >
+      <path d="M22 6 A16 16 0 1 0 36 28 A10 10 0 1 1 22 6Z" fill="#c9a84c" />
+    </svg>
+  );
 }
 
 export default function ThermometerPage() {
@@ -63,18 +115,13 @@ export default function ThermometerPage() {
       setHasTriggeredConfetti(true);
       fireConfetti();
     }
-    if (percentage < 100) {
-      setHasTriggeredConfetti(false);
-    }
+    if (percentage < 100) setHasTriggeredConfetti(false);
     prevPercentageRef.current = percentage;
   }, [percentage, hasTriggeredConfetti]);
 
   const toggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen();
-    } else {
-      document.exitFullscreen();
-    }
+    if (!document.fullscreenElement) containerRef.current?.requestFullscreen();
+    else document.exitFullscreen();
   }, []);
 
   useEffect(() => {
@@ -85,8 +132,8 @@ export default function ThermometerPage() {
 
   if (isLoading || !fundraiser) {
     return (
-      <div className="h-screen w-screen flex items-center justify-center" style={{ background: "#e8f0fe" }} data-testid="loading-state">
-        <div className="animate-pulse text-slate-500 text-xl">Loading thermometer...</div>
+      <div className="h-screen w-screen flex items-center justify-center" style={{ background: "#0c0c0e" }} data-testid="loading-state">
+        <div className="animate-pulse" style={{ color: "rgba(245,240,232,0.55)", fontFamily: "'DM Sans', sans-serif" }}>Loading...</div>
       </div>
     );
   }
@@ -96,206 +143,355 @@ export default function ThermometerPage() {
   return (
     <div
       ref={containerRef}
-      className="h-screen w-screen flex relative select-none" style={{ background: "#e8f0fe" }}
+      className="h-screen w-screen relative select-none overflow-hidden"
+      style={{
+        background: "#0c0c0e",
+        color: "#f5f0e8",
+        fontFamily: "'DM Sans', sans-serif",
+      }}
       data-testid="thermometer-container"
     >
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+      `}</style>
+
+      <div
+        className="fixed inset-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 70% 60% at 50% 110%, rgba(107,124,63,0.18) 0%, transparent 70%),
+            radial-gradient(ellipse 40% 40% at 10% 20%, rgba(201,168,76,0.07) 0%, transparent 60%),
+            radial-gradient(ellipse 50% 50% at 90% 80%, rgba(184,50,50,0.06) 0%, transparent 60%),
+            #0c0c0e
+          `,
+          zIndex: 0,
+        }}
+      />
+
+      <ArchDecoration />
+      <OliveBranch side="left" />
+      <OliveBranch side="right" />
+      <CrescentMoon />
+
       <button
         onClick={toggleFullscreen}
-        className="absolute top-4 right-4 z-50 p-2.5 rounded-md bg-black/5 backdrop-blur-sm transition-opacity opacity-40 hover:opacity-100"
+        className="fixed top-4 right-4 p-2.5 rounded-md transition-opacity opacity-30 hover:opacity-80"
+        style={{ zIndex: 50, background: "rgba(255,255,255,0.06)" }}
         data-testid="button-fullscreen"
         title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
       >
         {isFullscreen
-          ? <Minimize className="w-5 h-5 text-slate-600" />
-          : <Maximize className="w-5 h-5 text-slate-600" />
+          ? <Minimize className="w-5 h-5" style={{ color: "#f5f0e8" }} />
+          : <Maximize className="w-5 h-5" style={{ color: "#f5f0e8" }} />
         }
       </button>
 
-      <div className="h-full flex-shrink-0 flex items-center justify-center" style={{ width: "60%", background: "#e8f0fe" }}>
-        <img
-          src={campaignImage}
-          alt="Sponsor an Orphan, Support a Family"
-          className="w-full h-full object-contain"
-          data-testid="img-campaign"
-        />
-      </div>
+      <div
+        className="relative h-full w-full grid"
+        style={{
+          gridTemplateColumns: "1fr 1px 400px",
+          gridTemplateRows: "1fr",
+          zIndex: 2,
+        }}
+      >
+        <div className="flex flex-col justify-center" style={{ padding: "48px 56px 48px 80px" }}>
+          <span
+            className="inline-flex items-center gap-2.5 mb-5"
+            style={{ fontSize: "11px", fontWeight: 500, letterSpacing: "0.22em", textTransform: "uppercase", color: "#c9a84c" }}
+          >
+            <span style={{ display: "block", width: "28px", height: "1px", background: "#c9a84c" }} />
+            Ramadan Iftar 2025
+          </span>
 
-      <div className="flex-1 flex items-center justify-center p-4 lg:p-6" style={{ background: "#e8f0fe" }}>
-        <div className="flex items-center justify-center gap-6 lg:gap-10 w-full h-full max-h-[700px]">
+          <p style={{ fontSize: "11px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)", marginBottom: "14px" }}>
+            UW Orphan Sponsorship Program
+          </p>
 
-          <div className="flex flex-col items-center h-full max-h-[620px] relative" style={{ minWidth: "160px" }}>
-            <div
-              className="px-5 py-2 rounded-full font-bold text-sm whitespace-nowrap z-10 mb-2"
+          <h1
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 300,
+              fontSize: "clamp(44px, 5.5vw, 72px)",
+              lineHeight: 1.05,
+              letterSpacing: "-0.01em",
+              color: "#fffdf8",
+              marginBottom: "6px",
+            }}
+          >
+            Extending<br />the <em style={{ fontStyle: "italic", color: "#e8c96a" }}>Olive Branch</em>
+          </h1>
+
+          <p
+            style={{
+              fontFamily: "'Amiri', serif",
+              fontSize: "clamp(18px, 2.2vw, 26px)",
+              color: "#9aad5c",
+              letterSpacing: "0.04em",
+              marginBottom: "26px",
+              direction: "rtl",
+            }}
+          >
+            &#x645;&#x62F;&#x651; &#x63A;&#x635;&#x646; &#x627;&#x644;&#x632;&#x64A;&#x62A;&#x648;&#x646;
+          </p>
+
+          <div style={{ width: "60px", height: "1px", background: "linear-gradient(to right, #c9a84c, transparent)", marginBottom: "24px" }} />
+
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(15px, 1.6vw, 19px)",
+              fontWeight: 300,
+              fontStyle: "italic",
+              lineHeight: 1.65,
+              color: "rgba(245,240,232,0.78)",
+              maxWidth: "420px",
+              marginBottom: "32px",
+            }}
+          >
+            Every olive tree in Palestine tells a story of roots, resilience, and return.<br />
+            Tonight, over the shared table of iftar, we extend that branch —<br />
+            and invite you to help an orphan reach tomorrow.
+          </p>
+
+          <div className="flex items-start gap-9 mb-9">
+            <div className="flex flex-col gap-0.5">
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "26px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-raised">
+                {formatCurrency(fundraiser.totalRaised)}
+              </span>
+              <span style={{ fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
+                Raised tonight
+              </span>
+            </div>
+            <div style={{ width: "1px", height: "40px", background: "rgba(255,255,255,0.1)", alignSelf: "center" }} />
+            <div className="flex flex-col gap-0.5">
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "26px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-goal">
+                {formatCurrency(fundraiser.goal)}
+              </span>
+              <span style={{ fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
+                Our goal
+              </span>
+            </div>
+            <div style={{ width: "1px", height: "40px", background: "rgba(255,255,255,0.1)", alignSelf: "center" }} />
+            <div className="flex flex-col gap-0.5">
+              <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "26px", fontWeight: 600, color: "#e8c96a" }} data-testid="text-left-donations">
+                {fundraiser.donations.length}
+              </span>
+              <span style={{ fontSize: "10px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)" }}>
+                {fundraiser.donations.length === 1 ? "Donation" : "Donations"} so far
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 mb-8">
+            <a
+              href="https://uwosp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5"
               style={{
-                background: "linear-gradient(135deg, #C6930A, #F5D060, #D4A017, #F5D060, #C6930A)",
-                color: "#3A2800",
-                boxShadow: "0 6px 24px rgba(212, 160, 23, 0.45), inset 0 1px 2px rgba(255,255,255,0.5)",
-                border: "2px solid rgba(180, 130, 0, 0.25)",
+                background: "#c9a84c",
+                color: "#0c0c0e",
+                fontSize: "13px",
+                fontWeight: 500,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                padding: "14px 28px",
+                textDecoration: "none",
+                transition: "background 0.25s",
               }}
-              data-testid="text-goal"
+              data-testid="link-donate"
             >
-              GOAL: {formatCurrency(fundraiser.goal)}
+              <svg viewBox="0 0 14 14" fill="currentColor" style={{ width: "14px", height: "14px" }}>
+                <path d="M7 1l1.8 3.6L13 5.27l-3 2.92.7 4.1L7 10.1l-3.7 2.2.7-4.1L1 5.27l4.2-.67z" />
+              </svg>
+              Donate Now
+            </a>
+            <a
+              href="https://uwosp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontSize: "12px",
+                color: "rgba(245,240,232,0.55)",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                borderBottom: "1px solid rgba(245,240,232,0.2)",
+                paddingBottom: "2px",
+              }}
+              data-testid="link-about"
+            >
+              About UWOSP
+            </a>
+          </div>
+
+          <div className="flex gap-1.5">
+            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#111", border: "1px solid rgba(255,255,255,0.15)" }} />
+            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "white" }} />
+            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#6b7c3f" }} />
+            <span style={{ display: "block", height: "3px", width: "32px", borderRadius: "2px", background: "#b83232" }} />
+          </div>
+
+          <div className="mt-8" style={{ maxWidth: "420px" }}>
+            <img
+              src={bottomImage}
+              alt="Action for Humanity - Gaza"
+              className="w-full rounded-md object-cover"
+              style={{ maxHeight: "180px", opacity: 0.85 }}
+              data-testid="img-bottom"
+            />
+          </div>
+        </div>
+
+        <div style={{ background: "linear-gradient(to bottom, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent)", alignSelf: "stretch" }} />
+
+        <div className="flex flex-col items-center justify-center" style={{ padding: "40px 48px", background: "rgba(255,255,255,0.018)" }}>
+          <div
+            style={{
+              background: "linear-gradient(135deg, #c9a84c 0%, #e8c96a 100%)",
+              color: "#0c0c0e",
+              fontSize: "12px",
+              fontWeight: 500,
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              padding: "8px 22px",
+              borderRadius: "40px",
+              marginBottom: "28px",
+              boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
+            }}
+            data-testid="text-goal"
+          >
+            Goal: {formatCurrency(fundraiser.goal)}
+          </div>
+
+          <div className="relative flex flex-col items-center" style={{ width: "72px", marginBottom: "28px" }}>
+            <div
+              className="relative"
+              style={{
+                width: "42px",
+                height: "280px",
+                borderRadius: "21px 21px 0 0",
+                background: "rgba(255,255,255,0.07)",
+                border: "1px solid rgba(255,255,255,0.1)",
+                overflow: "hidden",
+                marginBottom: "-1px",
+              }}
+            >
+              <motion.div
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  background: "linear-gradient(to top, #6b7c3f 0%, #9aad5c 60%, #e8c96a 100%)",
+                  borderRadius: "21px 21px 0 0",
+                  boxShadow: "0 0 24px rgba(107,124,63,0.5)",
+                }}
+                initial={{ height: "0%" }}
+                animate={{ height: `${percentage}%` }}
+                transition={{ duration: 1.5, ease: [0.23, 1, 0.32, 1] }}
+              />
             </div>
 
-            <div className="flex-1 flex flex-col items-center w-full relative">
-              <div
-                className="relative flex-1 rounded-t-full"
-                style={{
-                  width: "90px",
-                  background: "linear-gradient(to right, #c9d5e8, #d8e2f0, #e4ecf6, #d8e2f0, #c9d5e8)",
-                  border: "4px solid #b0bdd0",
-                  borderBottom: "none",
-                  boxShadow: "inset 4px 0 8px rgba(0,0,0,0.06), inset -4px 0 8px rgba(0,0,0,0.06)",
-                }}
-              >
+            <div
+              className="flex items-center justify-center flex-col"
+              style={{
+                width: "72px",
+                height: "72px",
+                borderRadius: "50%",
+                background: "linear-gradient(135deg, #6b7c3f 0%, #9aad5c 100%)",
+                boxShadow: "0 0 40px rgba(107,124,63,0.6), 0 0 80px rgba(107,124,63,0.2)",
+              }}
+            >
+              <span style={{ fontSize: "13px", fontWeight: 500, color: "#fffdf8" }} data-testid="text-raised">
+                {formatCurrency(fundraiser.totalRaised)}
+              </span>
+              <span style={{ fontSize: "8px", letterSpacing: "0.08em", color: "rgba(255,255,255,0.7)", textTransform: "uppercase" }}>
+                raised
+              </span>
+            </div>
+
+            <div
+              className="absolute flex flex-col-reverse justify-between pointer-events-none"
+              style={{ right: "-36px", top: 0, bottom: "72px" }}
+            >
+              {tickMarks.map((tick) => (
                 <div
-                  className="absolute left-0 right-0 bottom-0 w-full"
-                  style={{ height: `${percentage}%` }}
+                  key={tick}
+                  className="flex items-center gap-1"
+                  style={{ fontSize: "9px", color: "rgba(245,240,232,0.55)", letterSpacing: "0.05em" }}
                 >
-                  <motion.div
-                    className="absolute inset-0 rounded-t-full"
-                    style={{
-                      background: "linear-gradient(to right, #1554b0, #1e6dd4, #3b82f6, #60a5fa, #3b82f6, #1e6dd4, #1554b0)",
-                      boxShadow: "inset 0 4px 16px rgba(255,255,255,0.25), inset 0 -2px 8px rgba(0,0,0,0.1)",
-                    }}
-                    initial={{ height: 0 }}
-                    animate={{ height: "100%" }}
-                    transition={{ duration: 1.4, ease: "easeOut" }}
-                  />
-                  <motion.div
-                    className="absolute rounded-t-full"
-                    style={{
-                      left: "20%",
-                      top: 0,
-                      bottom: 0,
-                      width: "25%",
-                      background: "linear-gradient(to right, transparent, rgba(255,255,255,0.35), transparent)",
-                    }}
-                    initial={{ height: 0 }}
-                    animate={{ height: "100%" }}
-                    transition={{ duration: 1.4, ease: "easeOut" }}
-                  />
+                  <span style={{ display: "block", width: "8px", height: "1px", background: "rgba(255,255,255,0.15)" }} />
+                  {tick}%
                 </div>
-
-                {tickMarks.map((tick) => (
-                  <div
-                    key={tick}
-                    className="absolute flex items-center"
-                    style={{
-                      bottom: `${tick}%`,
-                      transform: "translateY(50%)",
-                      right: "-48px",
-                    }}
-                  >
-                    <div className="w-3.5 h-0.5 bg-slate-400" />
-                    <span className="ml-1.5 text-xs text-slate-600 font-medium whitespace-nowrap">
-                      {tick}%
-                    </span>
-                  </div>
-                ))}
-
-                {tickMarks.map((tick) => (
-                  <div
-                    key={`left-${tick}`}
-                    className="absolute flex items-center"
-                    style={{
-                      bottom: `${tick}%`,
-                      transform: "translateY(50%)",
-                      left: "-18px",
-                    }}
-                  >
-                    <div className="w-3.5 h-0.5 bg-slate-400" />
-                  </div>
-                ))}
-              </div>
-
-              <div
-                className="relative flex items-center justify-center -mt-2"
-                style={{
-                  width: "150px",
-                  height: "150px",
-                  borderRadius: "50%",
-                  background: percentage > 0
-                    ? "radial-gradient(circle at 35% 35%, #60a5fa, #3b82f6, #1e6dd4, #1554b0)"
-                    : "radial-gradient(circle at 35% 35%, #e4ecf6, #d8e2f0, #c9d5e8)",
-                  border: "4px solid #b0bdd0",
-                  boxShadow: percentage > 0
-                    ? "0 8px 32px rgba(59, 130, 246, 0.45), inset 0 4px 12px rgba(255,255,255,0.2)"
-                    : "inset 4px 0 8px rgba(0,0,0,0.06)",
-                }}
-              >
-                {percentage > 0 && (
-                  <div
-                    className="absolute rounded-full"
-                    style={{
-                      top: "12%",
-                      left: "18%",
-                      width: "30%",
-                      height: "25%",
-                      background: "radial-gradient(ellipse, rgba(255,255,255,0.35), transparent)",
-                      filter: "blur(2px)",
-                    }}
-                  />
-                )}
-                <span
-                  className="text-base font-bold relative z-10"
-                  style={{
-                    color: percentage > 0 ? "white" : "#64748b",
-                    textShadow: percentage > 0 ? "0 1px 4px rgba(0,0,0,0.3)" : "none",
-                  }}
-                  data-testid="text-raised"
-                >
-                  {formatCurrency(fundraiser.totalRaised)}
-                </span>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center">
-            <motion.div
-              className="text-center"
-              key={percentage.toFixed(1)}
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <span
-                className="font-black leading-none block"
-                style={{
-                  fontSize: "clamp(3.5rem, 10vw, 7rem)",
-                  background: percentage >= 100
-                    ? "linear-gradient(180deg, #F5D060, #D4A017, #C6930A)"
-                    : "linear-gradient(180deg, #60a5fa, #3b82f6, #1e6dd4)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  filter: percentage >= 100
-                    ? "drop-shadow(0 4px 8px rgba(212, 160, 23, 0.4))"
-                    : "drop-shadow(0 4px 8px rgba(59, 130, 246, 0.35))",
-                  letterSpacing: "-0.04em",
-                }}
-                data-testid="text-percentage"
-              >
-                {percentage.toFixed(0)}%
-              </span>
-              <span
-                className="text-base text-slate-600 font-medium mt-2 block"
-                style={{ letterSpacing: "0.1em" }}
-              >
-                {percentage >= 100 ? "GOAL REACHED!" : "OF GOAL REACHED"}
-              </span>
-            </motion.div>
+          <motion.div
+            key={percentage.toFixed(1)}
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(52px, 7vw, 80px)",
+              fontWeight: 600,
+              color: percentage >= 100 ? "#e8c96a" : "#9aad5c",
+              lineHeight: 1,
+              marginBottom: "4px",
+            }}
+            data-testid="text-percentage"
+          >
+            {percentage.toFixed(0)}%
+          </motion.div>
 
-            {fundraiser.donations.length > 0 && (
-              <div className="mt-5">
-                <p className="text-center text-sm text-slate-500" data-testid="text-donation-count">
-                  {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
-                </p>
-              </div>
-            )}
+          <div style={{ fontSize: "10px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(245,240,232,0.55)", marginBottom: "6px" }}>
+            {percentage >= 100 ? "Goal Reached!" : "of goal reached"}
           </div>
 
+          {fundraiser.donations.length > 0 && (
+            <div style={{ fontSize: "11px", color: "#c9a84c", letterSpacing: "0.05em", marginBottom: "24px" }} data-testid="text-donation-count">
+              {fundraiser.donations.length} donation{fundraiser.donations.length !== 1 ? "s" : ""} received
+            </div>
+          )}
+
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "14px",
+              fontStyle: "italic",
+              color: "rgba(245,240,232,0.55)",
+              textAlign: "center",
+              maxWidth: "260px",
+              lineHeight: 1.6,
+            }}
+          >
+            "Whoever saves one life, it is as if they have saved all of mankind."<br />
+            <span style={{ color: "#c9a84c", fontSize: "11px", fontStyle: "normal", letterSpacing: "0.1em" }}>
+              — Quran 5:32
+            </span>
+          </p>
         </div>
       </div>
+
+      <p
+        className="fixed left-0 right-0 text-center"
+        style={{
+          bottom: "22px",
+          zIndex: 3,
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: "11px",
+          fontStyle: "italic",
+          letterSpacing: "0.15em",
+          color: "rgba(245,240,232,0.28)",
+        }}
+      >
+        UWOSP &times; Actions for Humanity
+      </p>
     </div>
   );
 }
